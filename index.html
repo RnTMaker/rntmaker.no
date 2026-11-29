@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RnT Maker – design og 3D-printing</title>
+<meta name="description" content="RnT Maker designer og 3D-printer egne produkter. Kjøp ferdige produkter, digitale filer eller bestill noe laget spesielt for deg.">
+<meta property="og:title" content="RnT Maker – design og 3D-printing">
+<meta property="og:description" content="Egne design, printet lag for lag. Kjøp ferdige produkter, digitale filer eller bestill noe spesielt.">
+<meta property="og:url" content="https://rntmaker.no">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Pastellpalett hentet fra RnT Maker-logoen */
+  --plate:#FBF0E6;      /* fersken-krem bakgrunn */
+  --paper:#FFF8F2;
+  --peach:#F3D9C4;
+  --ink:#3B2A21;        /* dyp brun tekst */
+  --ink-soft:#7A5E50;
+  --cobalt:#C95E30;     /* terrakotta (aksent) */
+  --cobalt-deep:#9E4420;
+  --spool:#FBD58E;      /* smørgul */
+  --sage:#D6E2CB;       /* salvie */
+  --line:#EBD3BF;
+  --radius-s:8px;
+  --radius-l:22px;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);background:var(--plate);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:99}
+
+/* ---------- topp ---------- */
+.jul{background:var(--spool);color:var(--ink);font-weight:600;font-size:.97rem}
+.jul .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.jul a{font-weight:700;text-underline-offset:3px}
+.jul[hidden]{display:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,240,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Fredoka",system-ui,sans-serif;font-weight:700;font-size:1.45rem;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:baseline;gap:.28em;line-height:1}
+.logo .r{color:#F29318}.logo .n{color:#F07F3A}.logo .t{color:#E0653B}.logo .m{color:#E58B5E}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:var(--radius-s);font-weight:550;font-size:.97rem}
+.nav a:hover{background:#fff}
+.nav .nav-cta{background:var(--ink);color:#fff}
+.nav .nav-cta:hover{background:var(--cobalt-deep)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:var(--radius-s);padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--plate);flex-direction:column;align-items:stretch;padding:8px 24px 16px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:12px}
+}
+
+/* ---------- hero: logoen, avdekket lag for lag ---------- */
+.hero{padding:28px 0 56px}
+.hero-art{position:relative;border-radius:var(--radius-l);overflow:hidden;background:var(--peach);aspect-ratio:1152/860;max-height:72vh;width:100%}
+.hero-art img{width:100%;height:100%;object-fit:cover;animation:print 2.2s steps(22,end) .15s both}
+@keyframes print{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
+@media (max-width:760px){.hero-art{aspect-ratio:4/5;max-height:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-row{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:36px;align-items:end}
+.hero-lead{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;margin:0;max-width:30ch;font-weight:500}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media (max-width:760px){.hero-row{grid-template-columns:1fr}.hero-actions{justify-content:flex-start}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:650;text-decoration:none;border:2px solid var(--ink);padding:13px 22px;border-radius:999px;cursor:pointer;background:var(--ink);color:#fff;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--cobalt-deep);border-color:var(--cobalt-deep)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:#fff;border-color:var(--ink)}
+.btn.small{padding:9px 16px;font-size:.95rem}
+
+/* ---------- seksjoner ---------- */
+section{padding:88px 0;scroll-margin-top:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+h2{font-variation-settings:"wdth" 115;font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin:0}
+h3{font-weight:700;font-size:1.2rem;margin:0 0 6px;line-height:1.25}
+.sec-intro{max-width:52ch;color:var(--ink-soft);margin:12px 0 0}
+
+/* filter */
+.filters{display:flex;gap:6px;overflow-x:auto;max-width:100%;background:#fff;padding:5px;border-radius:999px;border:1px solid var(--line)}
+.filters button{white-space:nowrap;flex:none;font:inherit;font-weight:600;font-size:.95rem;border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--ink-soft)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* produkter */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 22px}
+.item{display:flex;flex-direction:column}
+.item-img{aspect-ratio:4/5;border-radius:var(--radius-l);overflow:hidden;background:#fff;position:relative}
+.item-img img,.item-img svg{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:12px;top:12px;background:#fff;font-size:.8rem;font-weight:650;padding:4px 10px;border-radius:999px}
+.tag.file{background:var(--spool)}
+.item-body{padding:14px 2px 0;display:flex;flex-direction:column;gap:4px;flex:1}
+.item-body p{margin:0;color:var(--ink-soft);font-size:.97rem}
+.item-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:10px}
+.price{font-weight:750;font-variation-settings:"wdth" 110;font-size:1.1rem}
+.file-link{font-size:.9rem;font-weight:600;color:var(--cobalt-deep);margin-top:8px;text-underline-offset:3px}
+.file-link:hover{color:var(--cobalt-deep)}
+.empty{padding:40px;background:#fff;border-radius:var(--radius-l);text-align:center;color:var(--ink-soft)}
+
+/* prosess – ekte rekkefølge */
+.process{background:var(--sage);color:var(--ink)}
+.process h2{color:var(--ink)}
+.process .sec-intro{color:var(--ink-soft)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{padding:26px 24px 26px 0;border-top:3px solid #B9CBAA;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-variation-settings:"wdth" 125;font-size:2.6rem;line-height:1;margin-bottom:14px;color:var(--cobalt)}
+.steps li:first-child{border-top-color:var(--cobalt)}
+.steps p{margin:0;color:var(--ink-soft);font-size:.98rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* bestilling */
+.order{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+@media (max-width:860px){.order{grid-template-columns:1fr;gap:32px}}
+.order-points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.order-points li{padding-left:22px;position:relative}
+.order-points li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--cobalt)}
+form.card{background:#fff;border-radius:var(--radius-l);padding:32px;display:grid;gap:18px;border:1px solid var(--line)}
+.field{display:grid;gap:6px}
+.field label{font-weight:650;font-size:.95rem}
+.field .hint{font-size:.88rem;color:var(--ink-soft)}
+input,select,textarea{font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--paper);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);background:#fff;box-shadow:0 0 0 3px rgba(39,71,216,.18)}
+textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink-soft)}
+.consent input{width:18px;height:18px;margin-top:3px;flex:none}
+
+/* om */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+.about-visual{aspect-ratio:4/5;max-height:620px;border-radius:var(--radius-l);background:#fff;overflow:hidden}
+.about p{max-width:56ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* vilkår */
+.terms{background:var(--paper);border-top:1px solid var(--line)}
+.terms details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px}
+.terms summary{font-weight:700;font-size:1.1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.terms summary::after{content:"+";font-weight:400;font-size:1.4rem;line-height:1}
+.terms details[open] summary::after{content:"–"}
+.terms details p,.terms details li{color:var(--ink-soft);max-width:68ch}
+
+/* bunn */
+footer{background:var(--ink);color:#B7BDCA;padding:56px 0 40px;font-size:.95rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer strong{color:#fff;display:block;margin-bottom:8px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.small-print{grid-column:1/-1;border-top:1px solid #2E3647;padding-top:20px;margin-top:8px;font-size:.85rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+
+<div class="jul" id="julebanner" hidden>
+  <div class="wrap">
+    <span>Julepynt designet og printet i Norge. Bestill innen <span id="julefrist">14. desember</span> for levering før jul.</span>
+    <a href="#butikk" id="julelenke">Se julepynten</a>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="RnT Maker, til toppen"><span><span class="r">R</span><span class="n">n</span><span class="t">T</span></span><span class="m">Maker</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Meny</button>
+    <nav class="nav" id="nav" aria-label="Hovedmeny">
+      <a href="#butikk">Butikk</a>
+      <a href="#prosess">Slik jobber jeg</a>
+      <a href="#om">Om</a>
+      <a href="#vilkar">Vilkår</a>
+      <a href="#bestill" class="nav-cta">Bestill</a>
+    </nav>
+  </div>
+</header>
+
+<main id="innhold">
+  <div class="hero">
+    <div class="wrap">
+      <h1 class="sr">RnT Maker – design og 3D-printing</h1>
+      <div class="hero-art">
+        <picture>
+          <source media="(max-width:760px)" srcset="bilder/hero-hoy.jpg">
+          <img src="bilder/hero-bred.jpg" alt="RnT Maker-logoen omgitt av bølger av filament i fersken, terrakotta, smørgul og salvie">
+        </picture>
+      </div>
+      <div class="hero-row">
+        <p class="hero-lead">Egne design, printet lag for lag. Kjøp ferdige produkter, last ned filene, eller få noe laget akkurat til ditt behov.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#butikk">Se produktene</a>
+          <a class="btn ghost" href="#bestill">Bestill noe spesielt</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="butikk">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Butikk</h2>
+          <p class="sec-intro">Alt er designet og printet av meg i Norge. Bestill ferdig printet, eller last ned filen og print selv. Priser i norske kroner, frakt kommer i tillegg.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrer produkter">
+          <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+          <button type="button" data-filter="jul" aria-pressed="false">Jul</button>
+          <button type="button" data-filter="planter" aria-pressed="false">Planter</button>
+          <button type="button" data-filter="interior" aria-pressed="false">Interiør</button>
+          <button type="button" data-filter="sykkel" aria-pressed="false">Sykkel og triatlon</button>
+        </div>
+      </div>
+      <div class="grid" id="produkter" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="prosess" class="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Fra idé til ferdig del</h2>
+          <p class="sec-intro">Slik går en spesialbestilling. Du får skriftlig pris før noe printes, og betaler først når du har godkjent.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><h3>Du forteller hva du trenger</h3><p>Send skisse, bilde, mål eller bare en beskrivelse via skjemaet.</p></li>
+        <li><h3>Jeg designer og gir pris</h3><p>Du får et forslag med pris og leveringstid, vanligvis innen 2–3 dager.</p></li>
+        <li><h3>Printing</h3><p>Når du har godkjent, printes delen i materialet som passer bruken best.</p></li>
+        <li><h3>Levering</h3><p>Du betaler med Vipps og får varen med posten eller henter den.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="bestill">
+    <div class="wrap order">
+      <div>
+        <h2>Bestill</h2>
+        <p class="sec-intro">Vil du kjøpe noe fra butikken, eller trenger du noe ingen har laget ennå? Send en forespørsel, så får du en ordrebekreftelse med pris og frakt. Ingenting er bindende før du har godtatt den.</p>
+        <ul class="order-points">
+          <li>Uforpliktende: du godtar pris og frakt før noe er bindende.</li>
+          <li>Betaling med Vipps.</li>
+          <li>Har du allerede en 3D-fil, kan jeg printe den for deg.</li>
+          <li>Materialer: PLA, PETG, TPU (fleksibel) og flere farger.</li>
+        </ul>
+      </div>
+      <form class="card" id="bestillingsskjema" action="https://formsubmit.co/rntmaker@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Ny forespørsel fra rntmaker.no">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_next" value="https://rntmaker.no/#takk">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="two">
+          <div class="field"><label for="navn">Navn</label><input id="navn" name="Navn" required autocomplete="name"></div>
+          <div class="field"><label for="epost">E-post</label><input id="epost" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="tlf">Telefon <span class="hint">(valgfritt)</span></label><input id="tlf" name="Telefon" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="type">Hva gjelder det?</label>
+            <select id="type" name="Type">
+              <option>Nytt design laget for meg</option>
+              <option>Print av en fil jeg har</option>
+              <option>Kjøp av et produkt i butikken</option>
+              <option>Endring av et produkt i butikken</option>
+              <option>Større antall / bedrift</option>
+              <option>Annet</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="beskrivelse">Beskriv det du trenger</label>
+          <textarea id="beskrivelse" name="Beskrivelse" required placeholder="F.eks. størrelse, farge, hva det skal brukes til og når du trenger det."></textarea></div>
+        <div class="field"><label for="levering">Levering</label>
+          <select id="levering" name="Levering"><option>Sending med posten</option><option>Henting</option><option>Usikker ennå</option></select></div>
+        <div class="field"><label for="lenke">Lenke til bilde eller fil <span class="hint">(valgfritt)</span></label>
+          <input id="lenke" name="Lenke" type="url" placeholder="https://">
+          <span class="hint">Del gjerne via Google Disk, Dropbox eller MakerWorld. Du kan også sende vedlegg når jeg svarer.</span></div>
+        <label class="consent"><input type="checkbox" required name="Samtykke" value="Ja"> <span>Jeg godtar at RnT Maker bruker opplysningene til å svare på forespørselen, som beskrevet under <a href="#vilkar">personvern</a>.</span></label>
+        <div><button class="btn" type="submit">Send forespørsel</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="om">
+    <div class="wrap about">
+      <div class="about-visual" id="om-bilde" aria-hidden="true"></div>
+      <div>
+        <h2>Om RnT Maker</h2>
+        <p>RnT Maker er et lite design- og 3D-printverksted. Jeg tegner alle produktene selv, tester dem på egne printere og justerer til de fungerer i hverdagen, ikke bare ser fine ut på skjermen.</p>
+        <p>Mange av designene deler jeg også på MakerWorld, der du kan laste ned og printe selv. Følg med på Instagram for nye prosjekter og ting som er på vei.</p>
+        <div class="links">
+          <a class="btn small" href="https://www.instagram.com/rntmaker/" rel="noopener" target="_blank">Instagram</a>
+          <a class="btn small ghost" href="https://makerworld.com/en/@TomasT/upload" rel="noopener" target="_blank">MakerWorld</a>
+          <a class="btn small ghost" href="mailto:rntmaker@gmail.com">rntmaker@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vilkar" class="terms">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Kjøpsvilkår</h2>
+          <p class="sec-intro">Vilkårene gjelder når du som forbruker kjøper fra RnT Maker. Du får dem også i ordrebekreftelsen før du betaler.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Slik bestiller du</summary>
+        <p>Du bestiller med skjemaet på denne siden eller på e-post. Før noe er bindende får du en skriftlig ordrebekreftelse med varen, totalpris inkludert frakt, leveringstid og disse vilkårene. Kjøpet er bindende når du har godtatt ordrebekreftelsen og betalt.</p>
+      </details>
+      <details>
+        <summary>Priser og betaling</summary>
+        <p>Alle priser er i norske kroner. Frakt kommer i tillegg og står i ordrebekreftelsen før du betaler. Betaling skjer med Vipps etter at du har godtatt ordrebekreftelsen.</p>
+      </details>
+      <details>
+        <summary>Levering</summary>
+        <p>Varer som er klare sendes innen 3–5 virkedager etter betaling med Posten/Bring, eller kan hentes etter avtale. Spesialbestillinger leveres innen tiden som står i ordrebekreftelsen. Risikoen for varen går over på deg når du har mottatt den.</p>
+      </details>
+      <details>
+        <summary>Angrerett</summary>
+        <p>Du har 14 dagers angrerett etter angrerettloven på ferdige produkter fra butikken. Fristen løper fra dagen du mottar varen. Gi oss en tydelig beskjed på e-post innen fristen. Du kan bruke <a href="https://signform.no/dss/index.php?view=forms&amp;id=12" rel="noopener" target="_blank">standard angreskjema</a>, men det er ikke påkrevd.</p>
+        <p>Varen sendes tilbake i tilnærmet samme stand som du fikk den, senest 14 dager etter at du ga beskjed. Du betaler selv returfrakten. Vi betaler tilbake hele kjøpesummen, inkludert vanlig frakt til deg, senest 14 dager etter at vi fikk beskjeden. Vi kan vente med tilbakebetalingen til varen er mottatt.</p>
+        <p>Angreretten gjelder ikke for varer som er laget etter dine spesifikasjoner eller tydelig tilpasset deg, for eksempel spesialbestillinger og produkter med egne mål, farger eller tekst.</p>
+      </details>
+      <details>
+        <summary>Reklamasjon</summary>
+        <p>Har varen en feil eller mangel, har du reklamasjonsrett etter forbrukerkjøpsloven: to år, eller fem år for varer som er ment å vare vesentlig lenger. Gi beskjed innen rimelig tid etter at du oppdaget feilen, gjerne med bilde. Vi retter feilen, lager ny vare eller gir prisavslag eller pengene tilbake.</p>
+      </details>
+      <details>
+        <summary>Personvern</summary>
+        <p>RnT Maker er ansvarlig for opplysningene du sender oss. Vi bruker navn, e-post, telefon og adresse bare til å svare deg, levere bestillingen og oppfylle bokføringsplikten. Skjemaet sendes via tjenesten FormSubmit til vår e-post. Opplysningene deles ikke med andre enn frakt- og betalingsleverandør. Du kan be om innsyn, retting eller sletting på e-post.</p>
+      </details>
+      <details>
+        <summary>Klage og uenighet</summary>
+        <p>Ta kontakt på e-post om noe ikke er som det skal, så finner vi en løsning. Blir vi ikke enige, kan du få hjelp fra Forbrukerrådet.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>RnT Maker</strong>
+      Design og 3D-printing<br>
+      <a href="mailto:rntmaker@gmail.com">rntmaker@gmail.com</a>
+    </div>
+    <div>
+      <strong>Følg</strong>
+      <ul>
+        <li><a href="https://www.instagram.com/rntmaker/" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href="https://makerworld.com/en/@TomasT/upload" rel="noopener" target="_blank">MakerWorld</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Info</strong>
+      <ul>
+        <li><a href="#vilkar">Kjøpsvilkår</a></li>
+        <li><a href="#bestill">Spesialbestilling</a></li>
+      </ul>
+    </div>
+    <p class="small-print">© <span id="aar"></span> RnT Maker<!-- ORGNR: legg inn " – org.nr. 123 456 789" her når foretaket er registrert --></p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   PRODUKTER – rediger her.
+   type: "fysisk" (ferdig printet) eller "fil" (digital fil)
+   bilde: sti til bilde, f.eks. "bilder/holder.jpg" (tom = automatisk illustrasjon)
+   kjop: lenke til betaling (Payhip/Stripe). Tom = "Bestill på e-post".
+   ========================================================= */
+const PRODUKTER = [
+  // kat: "jul" | "planter" | "interior" | "sykkel". pris: null = "Spør om pris"
+  {navn:"Julenisse og juletre", kat:"jul", tekst:"Nisse og riflet juletre til hylla eller vinduskarmen. Printes i fargene du ønsker.", pris:null, bilde:"bilder/julenisse.jpg"},
+  {navn:"Reinsdyr", kat:"jul", tekst:"Reinsdyr til julepynten, passer sammen med nissen og juletreet.", pris:null, bilde:"bilder/reinsdyr.jpg"},
+  {navn:"Julekrybbe", kat:"jul", tekst:"Stilren julekrybbe i ett stykke, printet i terrakotta marmor-filament.", pris:null, bilde:"bilder/julekrybbe.jpg"},
+  {navn:"Julestjerne", kat:"jul", tekst:"Stjerne til toppen av juletreet eller som pynt på grenene.", pris:null, bilde:"bilder/julestjerne.jpg"},
+  {navn:"Hourglass Pot", kat:"planter", tekst:"Skulpturell gulvpotte i timeglassform, ca. 50 cm høy og 25 cm bred. Laget for store planter som monstera og paradisfugl.", pris:1290, bilde:"bilder/hourglass-pot.jpg", fil:"https://makerworld.com/en/models/3296926-hourglass-pot"},
+  {navn:"Bonsai Oval Pot", kat:"planter", tekst:"Oval bonsaipotte med dryppskål, 208 × 108 mm.", pris:349, bilde:"bilder/bonsai-oval-pot.jpg", fil:"https://makerworld.com/en/models/3296396-bonsai-oval-pot"},
+  {navn:"Ribbet plantepotte", kat:"planter", tekst:"Potte med myke, ribbede former. Finnes i flere farger og størrelser.", pris:null, bilde:"bilder/ribbet-potte.jpg"},
+  {navn:"Mosestang", kat:"planter", tekst:"Plantestøtte for klatreplanter som monstera, som kan fylles med mose.", pris:null, bilde:"bilder/mosestang.jpg"},
+  {navn:"Lattice Tripod Lamp", kat:"interior", tekst:"Lampeskjerm i diamantmønster med trebent fot, 43,5 cm høy. Selges uten elektrisk del: passer et vanlig CE-merket E27-lampesett, som du kjøper selv.", pris:990, bilde:"bilder/lattice-tripod-lamp.jpg", fil:"https://makerworld.com/en/models/3299397-lattice-tripod-lamp"},
+  {navn:"Bottle Secureloop", kat:"sykkel", tekst:"Sikring for flaske i BTA- eller BTS-holder, så du aldri mister flasken i løp. Tre størrelser feste, 3 mm strikk. Printet i PETG.", pris:199, bilde:"bilder/bottle-secureloop.jpg", fil:"https://makerworld.com/en/models/3296181-bottle-secureloop"},
+  {navn:"Dare TSRf BTA", kat:"sykkel", tekst:"Flaskeholder mellom aerobarene for Dare TSRf. Kan passe andre cockpiter, sjekk mål. Printet i PETG med innpressede M5-muttere.", pris:590, bilde:"bilder/dare-tsrf-bta.jpg", fil:"https://makerworld.com/en/models/3296053-dare-tsrf-bta"},
+  {navn:"Hjulstøtte for rulle, lys", kat:"sykkel", tekst:"Hjulstøtte for forhjulet når sykkelen står på rulle. Tilpasset landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-lys.jpg"},
+  {navn:"Hjulstøtte for rulle, svart", kat:"sykkel", tekst:"Samme hjulstøtte i svart, med RnT Maker-logo. For landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-svart.jpg"}
+];
+
+const FARGER = ["#2747D8","#C8562E","#2E9E6B","#F2C230","#141A26"];
+const FORMER = ["tri","stack","ring","ring","hex"];
+const kr = n => new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK",maximumFractionDigits:0}).format(n);
+
+function illustrasjon(farge, form){
+  // Enkel "printet" figur med synlige lag, brukes til produktet har eget bilde
+  const shapes = {
+    hex:'<polygon points="200,70 320,140 320,270 200,340 80,270 80,140"/>',
+    ring:'<circle cx="200" cy="205" r="130"/><circle cx="200" cy="205" r="62" fill="#fff"/>',
+    stack:'<rect x="90" y="250" width="220" height="70" rx="8"/><rect x="120" y="170" width="160" height="70" rx="8"/><rect x="150" y="90" width="100" height="70" rx="8"/>',
+    tri:'<polygon points="200,70 335,330 65,330"/>'
+  };
+  const id = "l"+Math.random().toString(36).slice(2,7);
+  return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrasjon">
+    <defs><pattern id="${id}" width="400" height="7" patternUnits="userSpaceOnUse"><rect width="400" height="5" fill="${farge}"/><rect y="5" width="400" height="2" fill="#000" opacity=".22"/></pattern></defs>
+    <rect width="400" height="400" fill="#fff"/>
+    <rect y="352" width="400" height="48" fill="#D5DAE0"/>
+    <g fill="url(#${id})">${shapes[form]||shapes.hex}</g></svg>`;
+}
+
+function tegn(filter){
+  const el = document.getElementById("produkter");
+  const liste = PRODUKTER.filter(p => filter==="alle" || p.kat===filter);
+  if(!liste.length){ el.innerHTML = '<p class="empty">Ingen produkter her ennå. <a href="#bestill">Send en forespørsel</a> om du ser etter noe bestemt.</p>'; return; }
+  el.innerHTML = liste.map(p => {
+    const i = PRODUKTER.indexOf(p);
+    const media = p.bilde ? `<img src="${p.bilde}" alt="${p.navn}" loading="lazy" onerror="this.outerHTML=illustrasjon(FARGER[${i}%FARGER.length],FORMER[${i}%FORMER.length])">` : illustrasjon(FARGER[i%FARGER.length], FORMER[i%FORMER.length]);
+    const tag = p.type==="fil" ? '<span class="tag file">Digital fil</span>' : '';
+    const href = p.kjop || "#bestill";
+    const knapp = p.kjop ? "Kjøp" : (p.pris ? "Bestill" : "Spør om pris");
+    return `<article class="item">
+      <div class="item-img">${media}${tag}</div>
+      <div class="item-body">
+        <h3>${p.navn}</h3>
+        <p>${p.tekst}</p>
+        <div class="item-foot"><span class="price">${p.pris ? kr(p.pris) : "Pris på forespørsel"}</span>
+          <a class="btn small" href="${href}" data-produkt="${p.navn}" ${p.kjop?'rel="noopener" target="_blank"':''}>${knapp}</a></div>
+        ${p.fil ? `<a class="file-link" href="${p.fil}" rel="noopener" target="_blank">Print selv: gratis fil på MakerWorld</a>` : ""}
+      </div></article>`;
+  }).join("");
+}
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  tegn(b.dataset.filter);
+}));
+tegn("alle");
+/* Julebanner: vises fra 1. november til 24. desember */
+{ const n = new Date(), m = n.getMonth(), d = n.getDate();
+  if (m === 10 || (m === 11 && d <= 24)) document.getElementById("julebanner").hidden = false;
+  document.getElementById("julelenke").addEventListener("click", () => {
+    const b = document.querySelector('.filters button[data-filter="jul"]'); if (b) b.click();
+  });
+}
+document.getElementById("produkter").addEventListener("click", e => {
+  const a = e.target.closest("a[data-produkt]");
+  if(!a || a.getAttribute("href")!=="#bestill") return;
+  document.getElementById("type").value = "Kjøp av et produkt i butikken";
+  const b = document.getElementById("beskrivelse");
+  if(!b.value) b.value = (a.textContent==="Spør om pris" ? "Jeg vil gjerne ha pris på: " : "Jeg vil bestille: ") + a.dataset.produkt + "\nAntall: 1\nFarge: ";
+});
+
+document.getElementById("om-bilde").innerHTML = `<img src="bilder/lattice-tripod-lamp.jpg" alt="" style="width:100%;height:100%;object-fit:cover">`;
+document.getElementById("aar").textContent = new Date().getFullYear();
+
+const mb = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
+mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); }));
+
+if(location.hash==="#takk"){
+  const f = document.getElementById("bestillingsskjema");
+  f.innerHTML = '<h3>Takk, forespørselen er sendt.</h3><p>Du får svar på e-post, vanligvis innen 2–3 dager.</p>';
+  document.getElementById("bestill").scrollIntoView();
+}
+</script>
+</body>
+</html>
