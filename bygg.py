@@ -196,6 +196,7 @@ def side(sti, tittel, beskrivelse, bilde, innhold, ekstra_ld="", ekstra_js=""):
       <ul>
         <li><a href="/#vilkar">Kjøpsvilkår</a></li>
         <li><a href="/#bestill">Spesialbestilling</a></li>
+        <li><a href="/blogg/">Blogg</a></li>
         <li><a href="https://www.instagram.com/rntmaker/" rel="noopener" target="_blank">Instagram</a></li>
         <li><a href="https://makerworld.com/en/@TomasT/upload" rel="noopener" target="_blank">MakerWorld</a></li>
       </ul>
@@ -519,5 +520,7 @@ if __name__ == "__main__":
     stier.append(kategoriside())
     for p in SPORT:
         stier.append(produktside(p))
+    from blogg import bloggsider
+    stier += bloggsider()
     sitemap(stier)
     print("\n".join(stier))

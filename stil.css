@@ -225,3 +225,43 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .related{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
 .valg label,.farger label{position:relative}
 .valg input,.farger input{width:1px;height:1px;left:0;top:0}
+
+/* ---------- blogg ---------- */
+.innlegg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 22px}
+.kort{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius-l);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.kort:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.kort{transition:none}.kort:hover{transform:none}}
+.kort-bilde{aspect-ratio:16/10;background:var(--paper);overflow:hidden}
+.kort-bilde img{width:100%;height:100%;object-fit:cover}
+.kort-tekst{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.kort-tekst h2{font-size:1.35rem;line-height:1.2;letter-spacing:-.01em}
+.kort-tekst p{margin:0;color:var(--ink-soft)}
+.kort-tekst time{font-size:.88rem;color:var(--ink-soft)}
+.les{font-weight:650;color:var(--cobalt-deep);margin-top:6px}
+.artikkel{max-width:calc(760px + 48px);padding-top:20px;padding-bottom:80px;line-height:1.65}
+.artikkel h1{font-variation-settings:"wdth" 115;font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.04;letter-spacing:-.02em;margin:10px 0 0}
+.artikkel h2{font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.1;margin:44px 0 12px}
+.artikkel h3{margin:26px 0 6px}
+.artikkel p,.artikkel li{max-width:68ch}
+.artikkel li{margin:6px 0}
+.artikkel a:not(.btn){color:var(--cobalt-deep);text-underline-offset:3px}
+.meta{color:var(--ink-soft);font-size:.92rem;margin-top:14px}
+.kort-svar{background:#fff;border:1px solid var(--line);border-left:5px solid var(--cobalt);border-radius:var(--radius-s);padding:18px 22px;margin:30px 0 0}
+.kort-svar p{margin:0}
+.kort-svar strong{display:block;margin-bottom:4px;font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cobalt-deep)}
+.artikkel figure{margin:30px 0}
+.artikkel figure img,.artikkel figure svg{border-radius:var(--radius-l);border:1px solid var(--line);background:#fff;width:100%;height:auto;display:block}
+.artikkel figcaption{font-size:.9rem;color:var(--ink-soft);margin-top:8px;grid-column:1/-1}
+.bilder-to{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.bilder-to{grid-template-columns:1fr}}
+.tabell{overflow-x:auto;margin:16px 0}
+.tbl td.tall,.tbl th.tall{text-align:right;white-space:nowrap}
+.steg{list-style:none;padding:0;counter-reset:s}
+.steg li{counter-increment:s;position:relative;padding-left:52px;margin:22px 0}
+.steg li::before{content:counter(s);position:absolute;left:0;top:-4px;font-weight:900;font-variation-settings:"wdth" 125;font-size:2rem;line-height:1;color:var(--cobalt)}
+.cta{background:var(--sage);border-radius:var(--radius-l);padding:28px;margin:48px 0 0}
+.cta h2{margin:0 0 8px}
+.cta p{margin:0 0 18px}
+.cta .btn{margin:4px 8px 4px 0}
+.flere{border-top:1px solid var(--line);margin-top:56px}
+.flere ul{list-style:none;padding:0}
