@@ -64,12 +64,54 @@ a{color:inherit}
 
 /* ---------- hero: logoen, avdekket lag for lag ---------- */
 .hero{padding:28px 0 56px}
-.hero-art{position:relative;border-radius:var(--radius-l);overflow:hidden;background:var(--peach);aspect-ratio:1152/860;max-height:72vh;width:100%}
+.hero-art{position:relative;border-radius:var(--radius-l);overflow:hidden;background:var(--peach);aspect-ratio:1152/600;max-height:56vh;width:100%}
 .hero-art img{width:100%;height:100%;object-fit:cover;animation:print 2.2s steps(22,end) .15s both}
 @keyframes print{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
-@media (max-width:760px){.hero-art{aspect-ratio:4/5;max-height:none}}
+@media (max-width:760px){.hero-art{aspect-ratio:5/4;max-height:none}.hero-art img{object-position:50% 55%}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* kategorisnarveier rett under logoen */
+.kat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.kat a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:132px;padding:14px 16px;border-radius:var(--radius-l);text-decoration:none;color:var(--ink);overflow:hidden;background:var(--peach);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.kat a:hover{border-color:var(--cobalt);transform:translateY(-2px)}
+.kat a img,.kat a svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kat a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,240,230,0) 35%,rgba(251,240,230,.94) 78%)}
+.kat b,.kat small{position:relative;z-index:1}
+.kat b{font-size:1.05rem;line-height:1.2}
+.kat small{color:var(--ink-soft);font-size:.86rem}
+.kat .ny{position:absolute;z-index:1;top:10px;left:10px;background:var(--cobalt-deep);color:#fff;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px}
+@media (max-width:860px){.kat{grid-template-columns:repeat(3,minmax(0,1fr))}.kat a:first-child{grid-column:span 3;min-height:150px}}
+@media (max-width:520px){.kat{grid-template-columns:repeat(2,minmax(0,1fr))}.kat a:first-child{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.kat a{transition:none}.kat a:hover{transform:none}}
+
+/* Fluffy bokstaver */
+.fluffy{background:linear-gradient(180deg,var(--plate),#FCE9E2 60%,var(--plate))}
+.fl-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+@media (max-width:900px){.fl-grid{grid-template-columns:1fr;gap:24px}}
+.fl-preview{background:#fff;border-radius:var(--radius-l);border:1px solid var(--line);padding:18px;position:sticky;top:84px}
+.fl-preview svg{width:100%;height:auto;display:block}
+.fl-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:var(--ink-soft);font-size:.95rem}
+.fl-form{display:grid;gap:22px}
+.fl-form fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.fl-form legend{font-weight:700;margin-bottom:8px}
+.valg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.valg{grid-template-columns:1fr}}
+.valg label{display:block;cursor:pointer}
+.valg input{position:absolute;opacity:0;pointer-events:none}
+.valg span{display:block;height:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--paper)}
+.valg span b{display:block}
+.valg span small{color:var(--ink-soft)}
+.valg input:checked+span{border-color:var(--cobalt);background:#fff;box-shadow:0 0 0 3px rgba(201,94,48,.16)}
+.valg input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:2px}
+.farger{display:flex;flex-wrap:wrap;gap:10px}
+.farger label{cursor:pointer}
+.farger input{position:absolute;opacity:0;pointer-events:none}
+.farger span{display:block;width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.farger input:checked+span{box-shadow:0 0 0 3px var(--cobalt)}
+.farger input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:3px}
+.fl-note{font-size:.9rem;color:var(--ink-soft);margin:0}
+.fl-feil{color:var(--cobalt-deep);font-weight:600;font-size:.92rem;margin:0}
+
 .hero-row{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:36px;align-items:end}
 .hero-lead{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.35;margin:0;max-width:30ch;font-weight:500}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
@@ -179,6 +221,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a href="#butikk">Butikk</a>
+      <a href="#fluffy">Fluffy bokstaver</a>
       <a href="#prosess">Slik jobber jeg</a>
       <a href="#om">Om</a>
       <a href="#vilkar">Vilkår</a>
@@ -197,6 +240,13 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <img src="bilder/hero-bred.jpg" alt="RnT Maker-logoen omgitt av bølger av filament i fersken, terrakotta, smørgul og salvie">
         </picture>
       </div>
+      <nav class="kat" aria-label="Gå rett til produkter">
+        <a href="#fluffy"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
+        <a href="#kategori-jul"><img src="bilder/julenisse.jpg" alt="" loading="lazy"><b>Jul</b><small>Julepynt</small></a>
+        <a href="#kategori-planter"><img src="bilder/hourglass-pot.jpg" alt="" loading="lazy"><b>Planter</b><small>Potter og støtter</small></a>
+        <a href="#kategori-interior"><img src="bilder/lattice-tripod-lamp.jpg" alt="" loading="lazy"><b>Interiør</b><small>Lampeskjerm</small></a>
+        <a href="#kategori-sykkel"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sykkel og triatlon</b><small>Utstyr til sykkel</small></a>
+      </nav>
       <div class="hero-row">
         <p class="hero-lead">Egne design, printet lag for lag. Kjøp ferdige produkter, last ned filene, eller få noe laget akkurat til ditt behov.</p>
         <div class="hero-actions">
@@ -216,6 +266,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         </div>
         <div class="filters" role="group" aria-label="Filtrer produkter">
           <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+          <button type="button" data-filter="fluffy" aria-pressed="false">Fluffy bokstaver</button>
           <button type="button" data-filter="jul" aria-pressed="false">Jul</button>
           <button type="button" data-filter="planter" aria-pressed="false">Planter</button>
           <button type="button" data-filter="interior" aria-pressed="false">Interiør</button>
@@ -223,6 +274,46 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         </div>
       </div>
       <div class="grid" id="produkter" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="fluffy" class="fluffy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Fluffy bokstaver</h2>
+          <p class="sec-intro">Myke, ballongformede bokstaver med navnet du vil ha. Stående til hylla og vinduskarmen, eller flate til å henge på veggen. Skriv navnet, velg størrelse og farge, så ser du hvordan det blir.</p>
+        </div>
+      </div>
+      <div class="fl-grid">
+        <div class="fl-preview" aria-live="polite">
+          <div id="fl-svg"></div>
+          <div class="fl-meta"><span id="fl-info"></span><span>Pris på forespørsel</span></div>
+        </div>
+        <form class="fl-form" id="fl-form" onsubmit="return false">
+          <fieldset>
+            <legend>Hvor skal bokstavene stå?</legend>
+            <div class="valg">
+              <label><input type="radio" name="fl-type" value="hylle10" checked><span><b>Til hylla</b><small>10 cm høye, stående</small></span></label>
+              <label><input type="radio" name="fl-type" value="hylle12"><span><b>Til hylla</b><small>12 cm høye, stående</small></span></label>
+              <label><input type="radio" name="fl-type" value="vegg"><span><b>Til veggen</b><small>Flate, til å henge opp</small></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="fl-tekst">Navn eller ord</label>
+            <input id="fl-tekst" maxlength="14" autocomplete="off" value="EMMA" spellcheck="false">
+            <p class="fl-note">Bokstavene A–Z. Trenger du Æ, Ø eller Å, skriv det i forespørselen.</p>
+            <p class="fl-feil" id="fl-feil" hidden></p>
+          </div>
+          <fieldset>
+            <legend>Farge</legend>
+            <div class="farger" id="fl-farger"></div>
+            <p class="fl-note" id="fl-fargenavn"></p>
+          </fieldset>
+          <div><button class="btn" type="button" id="fl-bestill">Be om pris på dette navnet</button></div>
+          <p class="fl-note">Du får pris og leveringstid på e-post før noe er bindende. Navnebokstaver lages etter dine ønsker, og angreretten gjelder derfor ikke.</p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -419,21 +510,21 @@ function illustrasjon(farge, form){
 
 function tegn(filter){
   const el = document.getElementById("produkter");
-  const liste = PRODUKTER.filter(p => filter==="alle" || p.kat===filter);
+  const liste = PRODUKTER.filter(p => (filter==="alle" && p.kat!=="fluffy") || p.kat===filter);
   if(!liste.length){ el.innerHTML = '<p class="empty">Ingen produkter her ennå. <a href="#bestill">Send en forespørsel</a> om du ser etter noe bestemt.</p>'; return; }
   el.innerHTML = liste.map(p => {
     const i = PRODUKTER.indexOf(p);
-    const media = p.bilde ? `<img src="${p.bilde}" alt="${p.navn}" loading="lazy" onerror="this.outerHTML=illustrasjon(FARGER[${i}%FARGER.length],FORMER[${i}%FORMER.length])">` : illustrasjon(FARGER[i%FARGER.length], FORMER[i%FORMER.length]);
+    const media = p.puff ? puff(p.puff.tekst, p.puff.farge, p.puff.flat, true) : p.bilde ? `<img src="${p.bilde}" alt="${p.navn}" loading="lazy" onerror="this.outerHTML=illustrasjon(FARGER[${i}%FARGER.length],FORMER[${i}%FORMER.length])">` : illustrasjon(FARGER[i%FARGER.length], FORMER[i%FORMER.length]);
     const tag = p.type==="fil" ? '<span class="tag file">Digital fil</span>' : '';
-    const href = p.kjop || "#bestill";
-    const knapp = p.kjop ? "Kjøp" : (p.pris ? "Bestill" : "Spør om pris");
+    const href = p.lenke || p.kjop || "#bestill";
+    const knapp = p.knapp || (p.kjop ? "Kjøp" : (p.pris ? "Bestill" : "Spør om pris"));
     return `<article class="item">
       <div class="item-img">${media}${tag}</div>
       <div class="item-body">
         <h3>${p.navn}</h3>
         <p>${p.tekst}</p>
         <div class="item-foot"><span class="price">${p.pris ? kr(p.pris) : "Pris på forespørsel"}</span>
-          <a class="btn small" href="${href}" data-produkt="${p.navn}" ${p.kjop?'rel="noopener" target="_blank"':''}>${knapp}</a></div>
+          <a class="btn small" href="${href}" ${p.variant?`data-variant="${p.variant}"`:`data-produkt="${p.navn}"`} ${p.kjop?'rel="noopener" target="_blank"':''}>${knapp}</a></div>
         ${p.fil ? `<a class="file-link" href="${p.fil}" rel="noopener" target="_blank">Print selv: gratis fil på MakerWorld</a>` : ""}
       </div></article>`;
   }).join("");
@@ -443,7 +534,84 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
   document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x===b));
   tegn(b.dataset.filter);
 }));
+/* ---------- Fluffy bokstaver ---------- */
+const FL_FARGER = [
+  {navn:"Rosa", hex:"#E9B9C4"}, {navn:"Smørgul", hex:"#F2CF6B"}, {navn:"Salvie", hex:"#B7CCA8"},
+  {navn:"Lyseblå", hex:"#A9C8E4"}, {navn:"Lavendel", hex:"#C7B5E2"}, {navn:"Fersken", hex:"#F4B48E"},
+  {navn:"Hvit", hex:"#F4F1EC"}, {navn:"Terrakotta", hex:"#C95E30"}
+];
+const FL_TYPER = {hylle10:"Til hylla, 10 cm", hylle12:"Til hylla, 12 cm", vegg:"Til veggen, flate"};
+function lys(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=c=>Math.max(0,Math.min(255,Math.round(amt>0?c+(255-c)*amt:c*(1+amt))));return `rgb(${f(r)},${f(g)},${f(b)})`;}
+let puffId=0;
+function puff(tekst, farge, flat, kort, slice){
+  const t=(tekst||"").toUpperCase().replace(/[^A-Z ]/g,"").slice(0,14)||"A";
+  const n=t.length, id="pf"+(++puffId);
+  const W=kort?400:Math.max(420,n*112+90), H=kort?500:(flat?230:260);
+  const fs=kort?Math.min(150,330/Math.max(n,2)*1.25):150;
+  const y=kort?(flat?300:330):(flat?165:180);
+  const hylle=kort?H-150:H-44;
+  const esc=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  return `<svg viewBox="0 0 ${W} ${H}" ${slice?'preserveAspectRatio="xMidYMid slice"':''} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forhåndsvisning: ${esc}">
+    <defs>
+      <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lys(farge,.28)}"/><stop offset="1" stop-color="${lys(farge,-.12)}"/></linearGradient>
+      <filter id="${id}b" x="-15%" y="-15%" width="130%" height="150%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
+        <feSpecularLighting in="blur" surfaceScale="7" specularConstant=".75" specularExponent="16" lighting-color="#ffffff" result="spec"><fePointLight x="${W*.3}" y="-260" z="260"/></feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="glans"/>
+        <feComposite in="SourceGraphic" in2="glans" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0" result="lit"/>
+        <feDropShadow in="lit" dx="0" dy="${flat?5:11}" stdDeviation="${flat?5:8}" flood-color="#6B4A3A" flood-opacity=".3"/>
+      </filter>
+    </defs>
+    <rect width="${W}" height="${H}" fill="${flat?"#F7EEE7":"#FFF8F2"}"/>
+    ${flat?"":`<rect y="${hylle}" width="${W}" height="${H-hylle}" fill="#EED8C6"/><rect y="${hylle}" width="${W}" height="5" fill="#E3C6B0"/>`}
+    <text x="${W/2}" y="${y}" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="${fs}" text-anchor="middle" letter-spacing="-2"
+      fill="url(#${id}g)" stroke="url(#${id}g)" stroke-width="${Math.round(fs*.16)}" stroke-linejoin="round" paint-order="stroke" filter="url(#${id}b)">${esc}</text>
+  </svg>`;
+}
+PRODUKTER.unshift(
+  {navn:"Fluffy bokstaver til hylla, 10 cm", kat:"fluffy", variant:"hylle10", tekst:"Stående ballongbokstaver, ca. 10 cm høye. Velg navn og farge.", pris:null, puff:{tekst:"ABC", farge:"#E9B9C4"}, lenke:"#fluffy", knapp:"Lag navnet ditt"},
+  {navn:"Fluffy bokstaver til hylla, 12 cm", kat:"fluffy", variant:"hylle12", tekst:"Stående ballongbokstaver, ca. 12 cm høye. Velg navn og farge.", pris:null, puff:{tekst:"ABC", farge:"#B7CCA8"}, lenke:"#fluffy", knapp:"Lag navnet ditt"},
+  {navn:"Fluffy bokstaver til veggen", kat:"fluffy", variant:"vegg", tekst:"Flate ballongbokstaver til å henge på veggen, for eksempel over senga.", pris:null, puff:{tekst:"ABC", farge:"#A9C8E4", flat:true}, lenke:"#fluffy", knapp:"Lag navnet ditt"}
+);
+{
+  const fEl=document.getElementById("fl-farger");
+  fEl.innerHTML=FL_FARGER.map((f,i)=>`<label title="${f.navn}"><input type="radio" name="fl-farge" value="${i}" ${i===0?"checked":""} aria-label="${f.navn}"><span style="background:${f.hex}"></span></label>`).join("");
+  const tekstEl=document.getElementById("fl-tekst"), feil=document.getElementById("fl-feil");
+  const valgt=()=>({type:document.querySelector('input[name=fl-type]:checked').value, farge:FL_FARGER[+document.querySelector('input[name=fl-farge]:checked').value]});
+  function oppdater(){
+    const raw=tekstEl.value.toUpperCase(), ren=raw.replace(/[^A-Z ]/g,"");
+    feil.hidden = raw===ren; if(raw!==ren) feil.textContent="Bare A–Z kan vises. Æ, Ø, Å og tegn skriver du i forespørselen.";
+    const v=valgt(), antall=ren.replace(/ /g,"").length;
+    document.getElementById("fl-svg").innerHTML=puff(ren||"A", v.farge.hex, v.type==="vegg");
+    document.getElementById("fl-info").textContent=`${antall} ${antall===1?"bokstav":"bokstaver"} · ${FL_TYPER[v.type]} · ${v.farge.navn}`;
+    document.getElementById("fl-fargenavn").textContent=v.farge.navn;
+  }
+  document.getElementById("fl-form").addEventListener("input",oppdater);
+  document.getElementById("fl-form").addEventListener("change",oppdater);
+  oppdater();
+  document.getElementById("kat-fluffy").outerHTML=puff("ABC","#E9B9C4",false,true,true);
+  document.getElementById("fl-bestill").addEventListener("click",()=>{
+    const v=valgt(), t=tekstEl.value.trim().toUpperCase(), antall=t.replace(/[^A-ZÆØÅ]/g,"").length;
+    document.getElementById("type").value="Kjøp av et produkt i butikken";
+    document.getElementById("beskrivelse").value=`Fluffy bokstaver\nTekst: ${t}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[v.type]}\nFarge: ${v.farge.navn}\n\nØnsket leveringsdato: `;
+    document.getElementById("bestill").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    setTimeout(()=>document.getElementById("navn").focus({preventScroll:true}),400);
+  });
+  /* Velg variant fra butikk-kortene */
+  document.getElementById("produkter").addEventListener("click",e=>{
+    const a=e.target.closest("a[data-variant]"); if(!a) return;
+    const r=document.querySelector(`input[name=fl-type][value="${a.dataset.variant}"]`); if(r){r.checked=true; oppdater();}
+  });
+}
+/* Snarveier: #kategori-jul osv. velger filter og hopper til butikken */
+function fraHash(){
+  const m=location.hash.match(/^#kategori-(\w+)/); if(!m) return;
+  const b=document.querySelector(`.filters button[data-filter="${m[1]}"]`); if(!b) return;
+  b.click(); document.getElementById("butikk").scrollIntoView();
+}
+window.addEventListener("hashchange",fraHash);
 tegn("alle");
+fraHash();
 /* Julebanner: vises fra 1. november til 24. desember */
 { const n = new Date(), m = n.getMonth(), d = n.getDate();
   if (m === 10 || (m === 11 && d <= 24)) document.getElementById("julebanner").hidden = false;
