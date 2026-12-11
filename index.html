@@ -125,6 +125,11 @@ a{color:inherit}
 
 /* ---------- seksjoner ---------- */
 section{padding:88px 0;scroll-margin-top:64px}
+section[hidden]{display:none}
+#butikk{padding-bottom:40px}
+#butikk.kun-fane{padding-bottom:0}
+#fluffy{padding-top:24px}
+.kat{scroll-margin-top:80px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 h2{font-variation-settings:"wdth" 115;font-weight:800;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin:0}
 h3{font-weight:700;font-size:1.2rem;margin:0 0 6px;line-height:1.25}
@@ -212,7 +217,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <div class="jul" id="julebanner" hidden>
   <div class="wrap">
     <span>Julepynt designet og printet i Norge. Bestill innen <span id="julefrist">14. desember</span> for levering før jul.</span>
-    <a href="#butikk" id="julelenke">Se julepynten</a>
+    <a href="#kategori-jul" id="julelenke">Se julepynten</a>
   </div>
 </div>
 <header class="top">
@@ -220,8 +225,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <a href="#" class="logo" aria-label="RnT Maker, til toppen"><span><span class="r">R</span><span class="n">n</span><span class="t">T</span></span><span class="m">Maker</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
-      <a href="#butikk">Butikk</a>
-      <a href="#fluffy">Fluffy bokstaver</a>
+      <a href="#kategorier">Butikk</a>
+      <a href="#kategori-fluffy">Fluffy bokstaver</a>
       <a href="#prosess">Slik jobber jeg</a>
       <a href="#om">Om</a>
       <a href="#vilkar">Vilkår</a>
@@ -240,8 +245,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <img src="bilder/hero-bred.jpg" alt="RnT Maker-logoen omgitt av bølger av filament i fersken, terrakotta, smørgul og salvie">
         </picture>
       </div>
-      <nav class="kat" aria-label="Gå rett til produkter">
-        <a href="#fluffy"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
+      <nav class="kat" id="kategorier" aria-label="Velg kategori">
+        <a href="#kategori-fluffy"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
         <a href="#kategori-jul"><img src="bilder/julenisse.jpg" alt="" loading="lazy"><b>Jul</b><small>Julepynt</small></a>
         <a href="#kategori-planter"><img src="bilder/hourglass-pot.jpg" alt="" loading="lazy"><b>Planter</b><small>Potter og støtter</small></a>
         <a href="#kategori-interior"><img src="bilder/lattice-tripod-lamp.jpg" alt="" loading="lazy"><b>Interiør</b><small>Lampeskjerm</small></a>
@@ -250,14 +255,14 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <div class="hero-row">
         <p class="hero-lead">Egne design, printet lag for lag. Kjøp ferdige produkter, last ned filene, eller få noe laget akkurat til ditt behov.</p>
         <div class="hero-actions">
-          <a class="btn" href="#butikk">Se produktene</a>
+          <a class="btn" href="#kategorier">Se kategoriene</a>
           <a class="btn ghost" href="#bestill">Bestill noe spesielt</a>
         </div>
       </div>
     </div>
   </div>
 
-  <section id="butikk">
+  <section id="butikk" hidden>
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -265,7 +270,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <p class="sec-intro">Alt er designet og printet av meg i Norge. Bestill ferdig printet, eller last ned filen og print selv. Priser i norske kroner, frakt kommer i tillegg.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrer produkter">
-          <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
           <button type="button" data-filter="fluffy" aria-pressed="false">Fluffy bokstaver</button>
           <button type="button" data-filter="jul" aria-pressed="false">Jul</button>
           <button type="button" data-filter="planter" aria-pressed="false">Planter</button>
@@ -277,7 +281,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     </div>
   </section>
 
-  <section id="fluffy" class="fluffy">
+  <section id="fluffy" class="fluffy" hidden>
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -530,9 +534,21 @@ function tegn(filter){
   }).join("");
 }
 
+/* Butikken vises bare når en kategori er valgt (fane), ikke på forsiden */
+function visKategori(k, hopp){
+  const butikk=document.getElementById("butikk"), fluffy=document.getElementById("fluffy"), grid=document.getElementById("produkter");
+  if(!document.querySelector(`.filters button[data-filter="${k}"]`)) return;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.filter===k));
+  butikk.hidden=false;
+  const erFluffy = k==="fluffy";
+  fluffy.hidden=!erFluffy; grid.hidden=erFluffy; butikk.classList.toggle("kun-fane",erFluffy);
+  if(!erFluffy) tegn(k);
+  const knapp=document.querySelector(`.filters button[data-filter="${k}"]`); butikk.querySelector("h2").textContent=knapp.textContent;
+  if(hopp) butikk.scrollIntoView();
+}
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x===b));
-  tegn(b.dataset.filter);
+  history.replaceState(null,"","#kategori-"+b.dataset.filter);
+  visKategori(b.dataset.filter,false);
 }));
 /* ---------- Fluffy bokstaver ---------- */
 const FL_FARGER = [
@@ -568,11 +584,7 @@ function puff(tekst, farge, flat, kort, slice){
       fill="url(#${id}g)" stroke="url(#${id}g)" stroke-width="${Math.round(fs*.16)}" stroke-linejoin="round" paint-order="stroke" filter="url(#${id}b)">${esc}</text>
   </svg>`;
 }
-PRODUKTER.unshift(
-  {navn:"Fluffy bokstaver til hylla, 10 cm", kat:"fluffy", variant:"hylle10", tekst:"Stående ballongbokstaver, ca. 10 cm høye. Velg navn og farge.", pris:null, puff:{tekst:"ABC", farge:"#E9B9C4"}, lenke:"#fluffy", knapp:"Lag navnet ditt"},
-  {navn:"Fluffy bokstaver til hylla, 12 cm", kat:"fluffy", variant:"hylle12", tekst:"Stående ballongbokstaver, ca. 12 cm høye. Velg navn og farge.", pris:null, puff:{tekst:"ABC", farge:"#B7CCA8"}, lenke:"#fluffy", knapp:"Lag navnet ditt"},
-  {navn:"Fluffy bokstaver til veggen", kat:"fluffy", variant:"vegg", tekst:"Flate ballongbokstaver til å henge på veggen, for eksempel over senga.", pris:null, puff:{tekst:"ABC", farge:"#A9C8E4", flat:true}, lenke:"#fluffy", knapp:"Lag navnet ditt"}
-);
+
 {
   const fEl=document.getElementById("fl-farger");
   fEl.innerHTML=FL_FARGER.map((f,i)=>`<label title="${f.navn}"><input type="radio" name="fl-farge" value="${i}" ${i===0?"checked":""} aria-label="${f.navn}"><span style="background:${f.hex}"></span></label>`).join("");
@@ -597,27 +609,22 @@ PRODUKTER.unshift(
     document.getElementById("bestill").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     setTimeout(()=>document.getElementById("navn").focus({preventScroll:true}),400);
   });
-  /* Velg variant fra butikk-kortene */
-  document.getElementById("produkter").addEventListener("click",e=>{
-    const a=e.target.closest("a[data-variant]"); if(!a) return;
-    const r=document.querySelector(`input[name=fl-type][value="${a.dataset.variant}"]`); if(r){r.checked=true; oppdater();}
-  });
 }
 /* Snarveier: #kategori-jul osv. velger filter og hopper til butikken */
 function fraHash(){
-  const m=location.hash.match(/^#kategori-(\w+)/); if(!m) return;
-  const b=document.querySelector(`.filters button[data-filter="${m[1]}"]`); if(!b) return;
-  b.click(); document.getElementById("butikk").scrollIntoView();
+  let h=location.hash; if(h==="#fluffy") h="#kategori-fluffy";
+  const m=h.match(/^#kategori-(\w+)/); if(!m) return;
+  visKategori(m[1],true);
 }
 window.addEventListener("hashchange",fraHash);
-tegn("alle");
 fraHash();
+/* Klikk på samme snarvei igjen (hash endres ikke) skal også virke */
+document.querySelectorAll('a[href^="#kategori-"]').forEach(a=>a.addEventListener("click",e=>{
+  if(location.hash===a.getAttribute("href")){ e.preventDefault(); visKategori(a.getAttribute("href").slice(10),true); }
+}));
 /* Julebanner: vises fra 1. november til 24. desember */
 { const n = new Date(), m = n.getMonth(), d = n.getDate();
   if (m === 10 || (m === 11 && d <= 24)) document.getElementById("julebanner").hidden = false;
-  document.getElementById("julelenke").addEventListener("click", () => {
-    const b = document.querySelector('.filters button[data-filter="jul"]'); if (b) b.click();
-  });
 }
 document.getElementById("produkter").addEventListener("click", e => {
   const a = e.target.closest("a[data-produkt]");
