@@ -293,15 +293,15 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <div class="fl-preview" aria-live="polite">
           <div id="fl-svg"></div>
           <div class="fl-meta"><span id="fl-info"></span><b id="fl-pris"></b></div>
-          <p class="fl-note">50 kr per bokstav, 45 kr per bokstav fra 10 bokstaver. Frakt kommer i tillegg.</p>
+          <p class="fl-note" id="fl-prisinfo"></p>
         </div>
         <form class="fl-form" id="fl-form" onsubmit="return false">
           <fieldset>
             <legend>Hvor skal bokstavene stå?</legend>
             <div class="valg">
-              <label><input type="radio" name="fl-type" value="hylle10" checked><span><b>Til hylla</b><small>10 cm høye, stående</small></span></label>
-              <label><input type="radio" name="fl-type" value="hylle12"><span><b>Til hylla</b><small>12 cm høye, stående</small></span></label>
-              <label><input type="radio" name="fl-type" value="vegg"><span><b>Til veggen</b><small>Flate, til å henge opp</small></span></label>
+              <label><input type="radio" name="fl-type" value="hylle10" checked><span><b>Til hylla</b><small>10 cm høye, stående · 50 kr/bokstav</small></span></label>
+              <label><input type="radio" name="fl-type" value="hylle12"><span><b>Til hylla</b><small>12 cm høye, stående · 55 kr/bokstav</small></span></label>
+              <label><input type="radio" name="fl-type" value="vegg"><span><b>Til veggen</b><small>Flate, til å henge opp · 50 kr/bokstav</small></span></label>
             </div>
           </fieldset>
           <div class="field">
@@ -557,7 +557,9 @@ const FL_FARGER = [
   {navn:"Lyseblå", hex:"#A9C8E4"}, {navn:"Lavendel", hex:"#C7B5E2"}, {navn:"Fersken", hex:"#F4B48E"},
   {navn:"Hvit", hex:"#F4F1EC"}, {navn:"Terrakotta", hex:"#C95E30"}
 ];
-const flPris = antall => antall * (antall >= 10 ? 45 : 50);
+/* Pris per bokstav: [vanlig, fra 10 bokstaver] */
+const FL_PRIS = {hylle10:[50,45], hylle12:[55,50], vegg:[50,45]};
+const flPris = (antall,type) => antall * FL_PRIS[type][antall >= 10 ? 1 : 0];
 const FL_TYPER = {hylle10:"Til hylla, 10 cm", hylle12:"Til hylla, 12 cm", vegg:"Til veggen, flate"};
 function lys(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=c=>Math.max(0,Math.min(255,Math.round(amt>0?c+(255-c)*amt:c*(1+amt))));return `rgb(${f(r)},${f(g)},${f(b)})`;}
 let puffId=0;
@@ -599,7 +601,8 @@ function puff(tekst, farge, flat, kort, slice){
     document.getElementById("fl-svg").innerHTML=puff(ren||"A", v.farge.hex, v.type==="vegg");
     document.getElementById("fl-info").textContent=`${antall} ${antall===1?"bokstav":"bokstaver"} · ${FL_TYPER[v.type]} · ${v.farge.navn}`;
     document.getElementById("fl-fargenavn").textContent=v.farge.navn;
-    document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall)) : "";
+    document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall,v.type)) : "";
+    const pp=FL_PRIS[v.type]; document.getElementById("fl-prisinfo").textContent=`${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 10 bokstaver. Frakt kommer i tillegg.`;
   }
   document.getElementById("fl-form").addEventListener("input",oppdater);
   document.getElementById("fl-form").addEventListener("change",oppdater);
@@ -608,7 +611,7 @@ function puff(tekst, farge, flat, kort, slice){
   document.getElementById("fl-bestill").addEventListener("click",()=>{
     const v=valgt(), t=tekstEl.value.trim().toUpperCase(), antall=t.replace(/[^A-ZÆØÅ]/g,"").length;
     document.getElementById("type").value="Kjøp av et produkt i butikken";
-    document.getElementById("beskrivelse").value=`Fluffy bokstaver\nTekst: ${t}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[v.type]}\nFarge: ${v.farge.navn}\nPris: ${kr(flPris(antall))} + frakt\n\nØnsket leveringsdato: `;
+    document.getElementById("beskrivelse").value=`Fluffy bokstaver\nTekst: ${t}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[v.type]}\nFarge: ${v.farge.navn}\nPris: ${kr(flPris(antall,v.type))} + frakt\n\nØnsket leveringsdato: `;
     document.getElementById("bestill").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     setTimeout(()=>document.getElementById("navn").focus({preventScroll:true}),400);
   });
