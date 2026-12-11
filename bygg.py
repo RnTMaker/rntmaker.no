@@ -380,7 +380,7 @@ def fluffyside():
         ("Hva koster Fluffy bokstaver?", "Til hylla, 10 cm: 50 kr per bokstav. Til hylla, 12 cm: 55 kr per bokstav. Til veggen: 50 kr per bokstav. Fra 6 bokstaver går prisen ned 5 kr per bokstav. Frakt kommer i tillegg."),
         ("Hvor lang tid tar det?", "Hver bokstav printes for seg og tar ca. 4 timer. Et navn på fire bokstaver tar dermed ca. 16 timer å lage før det sendes."),
         ("Hvilke bokstaver kan jeg velge?", "Alle bokstaver fra A til Å, også Æ, Ø og Å. Mellomrom er gratis. Tall og tegn kan du spørre om i bestillingen."),
-        ("Hva er bokstavene laget av?", "PLA, i myke pastellfarger. Du kan velge mellom 8 farger i kalkulatoren."),
+        ("Hva er bokstavene laget av?", "PLA fra Bambu Lab. Du kan velge mellom matte, blanke, silkeglinsende, gjennomskinnelige og selvlysende farger, og gi hver bokstav sin egen farge. Fargene som ikke er på lager bestilles inn, og da blir leveringstiden lengre."),
         ("Hvordan henger jeg opp veggbokstavene?", "Veggbokstavene er 12 cm høye og flate på baksiden, og henges opp med dobbeltsidig teip."),
         ("Har jeg angrerett?", "Nei. Navnebokstaver lages etter dine ønsker, og angreretten gjelder derfor ikke. Du får ordrebekreftelse med totalpris og frakt før noe er bindende."),
         ("Hvor sender dere?", "Med Posten/Bring i hele Norge."),
@@ -393,37 +393,48 @@ def fluffyside():
   <p class="lead">Myke, ballongformede bokstaver med navnet du vil ha. Stående til hylla, eller flate til veggen. Fra 50 kr per bokstav, og 45 kr per bokstav fra 6 bokstaver. Designet og printet i Oslo.</p>
 </div></div>
 
-<section id="fluffy" class="fluffy" style="padding-top:32px">
+<section id="fluffy" class="fluffy fl-stil-a" style="padding-top:32px">
+  <div class="fl-blobb fl-blobb1" aria-hidden="true"></div><div class="fl-blobb fl-blobb2" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 style="font-size:1.8rem;margin-bottom:20px">Lag navnet ditt</h2>
+    <h2 class="fl-tittel">Lag navnet ditt</h2>
+    <p class="fl-under">Myke 3D-printede bokstaver til hylla eller veggen. Velg én farge til hele navnet, eller egen farge på hver bokstav.</p>
     <div class="fl-grid">
       <div class="fl-preview" aria-live="polite">
-        <div id="fl-svg"></div>
+        <span class="fl-merke">Din forhåndsvisning</span>
+        <div class="fl-scene"><div id="fl-hylle" class="fl-hylle"></div></div>
         <div class="fl-meta"><span id="fl-info"></span><b id="fl-pris"></b></div>
         <p class="fl-note" id="fl-prisinfo"></p>
         <p class="fl-note" id="fl-tid"></p>
+        <p class="fl-note" id="fl-bestillesinfo" hidden>Noen av fargene bestilles inn fra Bambu Lab, så leveringstiden blir lengre. Du får dato i ordrebekreftelsen.</p>
       </div>
       <form class="fl-form" id="fl-form" onsubmit="return false">
-        <fieldset>
-          <legend>Hvor skal bokstavene stå?</legend>
-          <div class="valg">
-            <label><input type="radio" name="fl-type" value="hylle10" checked><span><b>Til hylla</b><small>10 cm høye, stående · 50 kr/bokstav</small></span></label>
-            <label><input type="radio" name="fl-type" value="hylle12"><span><b>Til hylla</b><small>12 cm høye, stående · 55 kr/bokstav</small></span></label>
-            <label><input type="radio" name="fl-type" value="vegg"><span><b>Til veggen</b><small>12 cm høye, flate · 50 kr/bokstav</small></span></label>
-          </div>
-        </fieldset>
         <div class="field">
-          <label for="fl-tekst">Navn eller ord</label>
+          <label for="fl-tekst">Skriv navnet</label>
           <input id="fl-tekst" maxlength="14" autocomplete="off" value="EMMA" spellcheck="false">
           <p class="fl-note">Alle bokstaver A–Å, også Æ, Ø og Å. Mellomrom er gratis.</p>
           <p class="fl-feil" id="fl-feil" hidden></p>
         </div>
         <fieldset>
-          <legend>Farge</legend>
-          <div class="farger" id="fl-farger"></div>
-          <p class="fl-note" id="fl-fargenavn"></p>
+          <legend>Størrelse</legend>
+          <div class="valg">
+            <label><input type="radio" name="fl-type" value="hylle10" checked><span><b>Hylle 10 cm</b><small>Stående · 50 kr/bokstav</small></span></label>
+            <label><input type="radio" name="fl-type" value="hylle12"><span><b>Hylle 12 cm</b><small>Stående · 55 kr/bokstav</small></span></label>
+            <label><input type="radio" name="fl-type" value="vegg"><span><b>Vegg 12 cm</b><small>Flate · 50 kr/bokstav</small></span></label>
+          </div>
         </fieldset>
-        <div><a class="btn" id="fl-bestill" href="/#bestill">Bestill dette navnet</a></div>
+        <fieldset>
+          <legend>Farger</legend>
+          <div class="fl-modus">
+            <label><input type="radio" name="fl-modus" value="hver" checked><span>Egen farge per bokstav</span></label>
+            <label><input type="radio" name="fl-modus" value="alle"><span>Én farge til alt</span></label>
+            <button type="button" class="fl-bland" id="fl-bland">Bland farger for meg</button>
+          </div>
+          <p class="fl-hint" id="fl-hint"></p>
+          <div id="fl-palett" class="fl-palett"></div>
+          <p class="fl-note" id="fl-fargenavn"></p>
+          <p class="fl-note">Fargenavnene er Bambu Labs egne. Fargene på skjermen er omtrentlige.</p>
+        </fieldset>
+        <div><a class="btn" id="fl-bestill" href="/#bestill">Bestill navnet</a></div>
         <p class="fl-note">Du får ordrebekreftelse med totalpris, frakt og leveringstid på e-post før noe er bindende. Navnebokstaver lages etter dine ønsker, og angreretten gjelder derfor ikke.</p>
       </form>
     </div>
@@ -433,6 +444,7 @@ def fluffyside():
 <section>
   <div class="wrap">
     <h2 style="font-size:1.8rem;margin-bottom:20px">Størrelser og priser</h2>
+    <div style="overflow-x:auto">
     <table class="tbl">
       <thead><tr><th>Variant</th><th>Høyde</th><th>Per bokstav</th><th>Fra 6 bokstaver</th></tr></thead>
       <tbody>
@@ -441,6 +453,7 @@ def fluffyside():
         <tr><td>Til veggen, flate (henges med dobbeltsidig teip)</td><td>12 cm</td><td>50 kr</td><td>45 kr</td></tr>
       </tbody>
     </table>
+    </div>
     <p class="fl-note" style="margin-top:10px">Frakt kommer i tillegg. Mellomrom er gratis.</p>
 
     <h2 style="font-size:1.8rem;margin:40px 0 20px">Hva koster et navn?</h2>
@@ -478,7 +491,7 @@ def fluffyside():
         "@context": "https://schema.org",
         "@type": "Product",
         "name": "Fluffy bokstaver",
-        "description": "Ballongformede navnebokstaver i PLA, til hylla (10 eller 12 cm, stående) eller veggen (12 cm, flate). A–Z og ÆØÅ, 8 pastellfarger. Pris per bokstav.",
+        "description": "Ballongformede navnebokstaver i PLA, til hylla (10 eller 12 cm, stående) eller veggen (12 cm, flate). A–Z og ÆØÅ, mange farger fra Bambu Lab, egen farge per bokstav. Pris per bokstav.",
         "brand": {"@type": "Brand", "name": "RnT Maker"},
         "material": "PLA",
         "url": DOMENE + sti,
@@ -493,11 +506,12 @@ def fluffyside():
             "seller": {"@id": DOMENE + "/#org"},
         },
     }
-    js = open("fluffy.js", encoding="utf-8").read()
+    farger = json.load(open("data/fluffy-farger.json", encoding="utf-8"))
+    js = "const FL_FARGER = " + json.dumps(farger, ensure_ascii=False) + ";\n" + open("fluffy.js", encoding="utf-8").read()
     return side(
         sti,
         "Fluffy bokstaver: navn til hylle og vegg | RnT Maker",
-        "Ballongformede navnebokstaver til hylle eller vegg. Fra 50 kr per bokstav, 45 kr fra 6 bokstaver. A–Å, 8 pastellfarger. Se navnet ditt før du bestiller.",
+        "Ballongformede navnebokstaver til hylle eller vegg. Fra 50 kr per bokstav, 45 kr fra 6 bokstaver. A–Å, egen farge per bokstav. Se navnet ditt før du bestiller.",
         "fluffy-bokstaver.png",
         innhold,
         crumbs_ld + "\n" + faq_ld + "\n" + jsonld(prod_ld),

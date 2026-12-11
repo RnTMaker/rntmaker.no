@@ -1,0 +1,534 @@
+[
+ {
+  "kode": 10100,
+  "serie": "PLA Basic",
+  "navn": "Jade White",
+  "hex": "#FFFFFF",
+  "lager": true
+ },
+ {
+  "kode": 10101,
+  "serie": "PLA Basic",
+  "navn": "Black",
+  "hex": "#000000",
+  "lager": true
+ },
+ {
+  "kode": 10204,
+  "serie": "PLA Basic",
+  "navn": "Hot Pink",
+  "hex": "#F5547C",
+  "lager": true
+ },
+ {
+  "kode": 10502,
+  "serie": "PLA Basic",
+  "navn": "Mistletoe Green",
+  "hex": "#3F8E43",
+  "lager": true
+ },
+ {
+  "kode": 10802,
+  "serie": "PLA Basic",
+  "navn": "Cocoa Brown",
+  "hex": "#6F5034",
+  "lager": true
+ },
+ {
+  "kode": 15200,
+  "serie": "PLA Glow",
+  "navn": "Glow Pink",
+  "hex": "#F17B8F",
+  "lager": true
+ },
+ {
+  "kode": 15300,
+  "serie": "PLA Glow",
+  "navn": "Glow Orange",
+  "hex": "#FF9D5B",
+  "lager": true
+ },
+ {
+  "kode": 13103,
+  "serie": "PLA Marble",
+  "navn": "White Marble",
+  "hex": "#F7F3F0",
+  "lager": true
+ },
+ {
+  "kode": 13201,
+  "serie": "PLA Marble",
+  "navn": "Red Granite",
+  "hex": "#AD4E38",
+  "lager": true
+ },
+ {
+  "kode": 11100,
+  "serie": "PLA Matte",
+  "navn": "Ivory White",
+  "hex": "#FFFFFF",
+  "lager": true
+ },
+ {
+  "kode": 11101,
+  "serie": "PLA Matte",
+  "navn": "Charcoal",
+  "hex": "#000000",
+  "lager": true
+ },
+ {
+  "kode": 11201,
+  "serie": "PLA Matte",
+  "navn": "Sakura Pink",
+  "hex": "#E8AFCF",
+  "lager": true
+ },
+ {
+  "kode": 11203,
+  "serie": "PLA Matte",
+  "navn": "Terracotta",
+  "hex": "#B15533",
+  "lager": true
+ },
+ {
+  "kode": 11300,
+  "serie": "PLA Matte",
+  "navn": "Mandarin Orange",
+  "hex": "#F99963",
+  "lager": true
+ },
+ {
+  "kode": 11400,
+  "serie": "PLA Matte",
+  "navn": "Lemon Yellow",
+  "hex": "#F7D959",
+  "lager": true
+ },
+ {
+  "kode": 11502,
+  "serie": "PLA Matte",
+  "navn": "Apple Green",
+  "hex": "#C2E189",
+  "lager": true
+ },
+ {
+  "kode": 11601,
+  "serie": "PLA Matte",
+  "navn": "Ice Blue",
+  "hex": "#A3D8E1",
+  "lager": true
+ },
+ {
+  "kode": 11700,
+  "serie": "PLA Matte",
+  "navn": "Lilac Purple",
+  "hex": "#AE96D4",
+  "lager": true
+ },
+ {
+  "kode": 11800,
+  "serie": "PLA Matte",
+  "navn": "Latte Brown",
+  "hex": "#D3B7A7",
+  "lager": true
+ },
+ {
+  "kode": 11801,
+  "serie": "PLA Matte",
+  "navn": "Dark Brown",
+  "hex": "#7D6556",
+  "lager": true
+ },
+ {
+  "kode": 11802,
+  "serie": "PLA Matte",
+  "navn": "Dark Chocolate",
+  "hex": "#4D3324",
+  "lager": true
+ },
+ {
+  "kode": 11803,
+  "serie": "PLA Matte",
+  "navn": "Caramel",
+  "hex": "#AE835B",
+  "lager": true
+ },
+ {
+  "kode": 17200,
+  "serie": "PLA Pure",
+  "navn": "Milky Pink",
+  "hex": "#F7CED7",
+  "lager": true
+ },
+ {
+  "kode": 17300,
+  "serie": "PLA Pure",
+  "navn": "Apricot",
+  "hex": "#FFB673",
+  "lager": true
+ },
+ {
+  "kode": 17600,
+  "serie": "PLA Pure",
+  "navn": "Baby Blue",
+  "hex": "#A4DBE8",
+  "lager": true
+ },
+ {
+  "kode": 13109,
+  "serie": "PLA Silk+",
+  "navn": "Silver",
+  "hex": "#C8C8C8",
+  "lager": true
+ },
+ {
+  "kode": 13110,
+  "serie": "PLA Silk+",
+  "navn": "White",
+  "hex": "#FFFFFF",
+  "lager": true
+ },
+ {
+  "kode": 13206,
+  "serie": "PLA Silk+",
+  "navn": "Rose Gold",
+  "hex": "#BA9594",
+  "lager": true
+ },
+ {
+  "kode": 13404,
+  "serie": "PLA Silk+",
+  "navn": "Champagne",
+  "hex": "#F3CFB2",
+  "lager": true
+ },
+ {
+  "kode": 13507,
+  "serie": "PLA Silk+",
+  "navn": "Mint",
+  "hex": "#96DCB9",
+  "lager": true
+ },
+ {
+  "kode": 13211,
+  "serie": "PLA Translucent",
+  "navn": "Cherry Pink",
+  "hex": "#F5B6CD",
+  "lager": true
+ },
+ {
+  "kode": 13410,
+  "serie": "PLA Translucent",
+  "navn": "Mellow Yellow",
+  "hex": "#F5DBAB",
+  "lager": true
+ },
+ {
+  "kode": 13610,
+  "serie": "PLA Translucent",
+  "navn": "Ice Blue",
+  "hex": "#B8CDE9",
+  "lager": true
+ },
+ {
+  "kode": 13612,
+  "serie": "PLA Translucent",
+  "navn": "Teal",
+  "hex": "#009FA1",
+  "lager": true
+ },
+ {
+  "kode": 13711,
+  "serie": "PLA Translucent",
+  "navn": "Lavender",
+  "hex": "#B8ACD6",
+  "lager": true
+ },
+ {
+  "kode": 13106,
+  "serie": "PLA Wood",
+  "navn": "White Oak",
+  "hex": "#D6CCA3",
+  "lager": true
+ },
+ {
+  "kode": 13505,
+  "serie": "PLA Wood",
+  "navn": "Classic Birch",
+  "hex": "#918669",
+  "lager": true
+ },
+ {
+  "kode": 10102,
+  "serie": "PLA Basic",
+  "navn": "Silver",
+  "hex": "#A6A9AA",
+  "lager": false
+ },
+ {
+  "kode": 10103,
+  "serie": "PLA Basic",
+  "navn": "Gray",
+  "hex": "#8E9089",
+  "lager": false
+ },
+ {
+  "kode": 10104,
+  "serie": "PLA Basic",
+  "navn": "Light Gray",
+  "hex": "#D1D3D5",
+  "lager": false
+ },
+ {
+  "kode": 10105,
+  "serie": "PLA Basic",
+  "navn": "Dark Gray",
+  "hex": "#545454",
+  "lager": false
+ },
+ {
+  "kode": 10200,
+  "serie": "PLA Basic",
+  "navn": "Red",
+  "hex": "#C12E1F",
+  "lager": false
+ },
+ {
+  "kode": 10201,
+  "serie": "PLA Basic",
+  "navn": "Beige",
+  "hex": "#F7E6DE",
+  "lager": false
+ },
+ {
+  "kode": 10202,
+  "serie": "PLA Basic",
+  "navn": "Magenta",
+  "hex": "#EC008C",
+  "lager": false
+ },
+ {
+  "kode": 10203,
+  "serie": "PLA Basic",
+  "navn": "Pink",
+  "hex": "#F55A74",
+  "lager": false
+ },
+ {
+  "kode": 10205,
+  "serie": "PLA Basic",
+  "navn": "Maroon Red",
+  "hex": "#9D2235",
+  "lager": false
+ },
+ {
+  "kode": 10300,
+  "serie": "PLA Basic",
+  "navn": "Orange",
+  "hex": "#FF6A13",
+  "lager": false
+ },
+ {
+  "kode": 10301,
+  "serie": "PLA Basic",
+  "navn": "Pumpkin Orange",
+  "hex": "#FF9016",
+  "lager": false
+ },
+ {
+  "kode": 10400,
+  "serie": "PLA Basic",
+  "navn": "Yellow",
+  "hex": "#F4EE2A",
+  "lager": false
+ },
+ {
+  "kode": 10401,
+  "serie": "PLA Basic",
+  "navn": "Gold",
+  "hex": "#E4BD68",
+  "lager": false
+ },
+ {
+  "kode": 10402,
+  "serie": "PLA Basic",
+  "navn": "Sunflower Yellow",
+  "hex": "#FEC600",
+  "lager": false
+ },
+ {
+  "kode": 10501,
+  "serie": "PLA Basic",
+  "navn": "Bambu Green",
+  "hex": "#00AE42",
+  "lager": false
+ },
+ {
+  "kode": 10503,
+  "serie": "PLA Basic",
+  "navn": "Bright Green",
+  "hex": "#BECF00",
+  "lager": false
+ },
+ {
+  "kode": 10601,
+  "serie": "PLA Basic",
+  "navn": "Blue",
+  "hex": "#0A2989",
+  "lager": false
+ },
+ {
+  "kode": 10602,
+  "serie": "PLA Basic",
+  "navn": "Blue Gray",
+  "hex": "#5B6579",
+  "lager": false
+ },
+ {
+  "kode": 10603,
+  "serie": "PLA Basic",
+  "navn": "Cyan",
+  "hex": "#0086D6",
+  "lager": false
+ },
+ {
+  "kode": 10604,
+  "serie": "PLA Basic",
+  "navn": "Cobalt Blue",
+  "hex": "#0056B8",
+  "lager": false
+ },
+ {
+  "kode": 10605,
+  "serie": "PLA Basic",
+  "navn": "Turquoise",
+  "hex": "#00B1B7",
+  "lager": false
+ },
+ {
+  "kode": 10700,
+  "serie": "PLA Basic",
+  "navn": "Purple",
+  "hex": "#5E43B7",
+  "lager": false
+ },
+ {
+  "kode": 10701,
+  "serie": "PLA Basic",
+  "navn": "Indigo Purple",
+  "hex": "#482960",
+  "lager": false
+ },
+ {
+  "kode": 10800,
+  "serie": "PLA Basic",
+  "navn": "Brown",
+  "hex": "#9D432C",
+  "lager": false
+ },
+ {
+  "kode": 10801,
+  "serie": "PLA Basic",
+  "navn": "Bronze",
+  "hex": "#847D48",
+  "lager": false
+ },
+ {
+  "kode": 11102,
+  "serie": "PLA Matte",
+  "navn": "Ash Gray",
+  "hex": "#9B9EA0",
+  "lager": false
+ },
+ {
+  "kode": 11103,
+  "serie": "PLA Matte",
+  "navn": "Bone White",
+  "hex": "#CBC6B8",
+  "lager": false
+ },
+ {
+  "kode": 11104,
+  "serie": "PLA Matte",
+  "navn": "Nardo Gray",
+  "hex": "#757575",
+  "lager": false
+ },
+ {
+  "kode": 11200,
+  "serie": "PLA Matte",
+  "navn": "Scarlet Red",
+  "hex": "#DE4343",
+  "lager": false
+ },
+ {
+  "kode": 11202,
+  "serie": "PLA Matte",
+  "navn": "Dark Red",
+  "hex": "#BB3D43",
+  "lager": false
+ },
+ {
+  "kode": 11204,
+  "serie": "PLA Matte",
+  "navn": "Plum",
+  "hex": "#950051",
+  "lager": false
+ },
+ {
+  "kode": 11401,
+  "serie": "PLA Matte",
+  "navn": "Desert Tan",
+  "hex": "#E8DBB7",
+  "lager": false
+ },
+ {
+  "kode": 11500,
+  "serie": "PLA Matte",
+  "navn": "Grass Green",
+  "hex": "#61C680",
+  "lager": false
+ },
+ {
+  "kode": 11501,
+  "serie": "PLA Matte",
+  "navn": "Dark Green",
+  "hex": "#68724D",
+  "lager": false
+ },
+ {
+  "kode": 11600,
+  "serie": "PLA Matte",
+  "navn": "Marine Blue",
+  "hex": "#0078BF",
+  "lager": false
+ },
+ {
+  "kode": 11602,
+  "serie": "PLA Matte",
+  "navn": "Dark Blue",
+  "hex": "#042F56",
+  "lager": false
+ },
+ {
+  "kode": 11603,
+  "serie": "PLA Matte",
+  "navn": "Sky Blue",
+  "hex": "#56B7E6",
+  "lager": false
+ },
+ {
+  "kode": 17100,
+  "serie": "PLA Pure",
+  "navn": "Pure White",
+  "hex": "#FFFFFF",
+  "lager": false
+ },
+ {
+  "kode": 17101,
+  "serie": "PLA Pure",
+  "navn": "Absolute Black",
+  "hex": "#000000",
+  "lager": false
+ }
+]

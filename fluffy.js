@@ -1,67 +1,160 @@
+/* Fluffy-generator. FL_FARGER settes inn av bygg.py fra data/fluffy-farger.json:
+   [{kode, serie, navn, hex, lager}] – navn og fargekoder er Bambu Labs egne. */
 const kr = n => new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK",maximumFractionDigits:0}).format(n);
-const FL_FARGER = [
-  {navn:"Rosa", hex:"#E9B9C4"}, {navn:"Smørgul", hex:"#F2CF6B"}, {navn:"Salvie", hex:"#B7CCA8"},
-  {navn:"Lyseblå", hex:"#A9C8E4"}, {navn:"Lavendel", hex:"#C7B5E2"}, {navn:"Fersken", hex:"#F4B48E"},
-  {navn:"Hvit", hex:"#F4F1EC"}, {navn:"Terrakotta", hex:"#C95E30"}
-];
 /* Pris per bokstav: [vanlig, fra 6 bokstaver] */
 const FL_PRIS = {hylle10:[50,45], hylle12:[55,50], vegg:[50,45]};
 const flPris = (antall,type) => antall * FL_PRIS[type][antall >= 6 ? 1 : 0];
 const FL_TYPER = {hylle10:"Til hylla, 10 cm", hylle12:"Til hylla, 12 cm", vegg:"Til veggen, 12 cm, flate"};
-function lys(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=c=>Math.max(0,Math.min(255,Math.round(amt>0?c+(255-c)*amt:c*(1+amt))));return `rgb(${f(r)},${f(g)},${f(b)})`;}
-let puffId=0;
-function puff(tekst, farge, flat, kort, slice){
-  const t=(tekst||"").toUpperCase().replace(/[^A-ZÆØÅ ]/g,"").slice(0,14)||"A";
-  const n=t.length, id="pf"+(++puffId);
-  const W=kort?400:Math.max(420,n*112+90), H=kort?500:(flat?230:260);
-  const fs=kort?Math.min(150,330/Math.max(n,2)*1.25):150;
-  const y=kort?(flat?300:330):(flat?165:180);
-  const hylle=kort?H-150:H-44;
-  const esc=t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  return `<svg viewBox="0 0 ${W} ${H}" ${slice?'preserveAspectRatio="xMidYMid slice"':''} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forhåndsvisning: ${esc}">
-    <defs>
-      <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lys(farge,.28)}"/><stop offset="1" stop-color="${lys(farge,-.12)}"/></linearGradient>
-      <filter id="${id}b" x="-15%" y="-15%" width="130%" height="150%">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
-        <feSpecularLighting in="blur" surfaceScale="7" specularConstant=".75" specularExponent="16" lighting-color="#ffffff" result="spec"><fePointLight x="${W*.3}" y="-260" z="260"/></feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="glans"/>
-        <feComposite in="SourceGraphic" in2="glans" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0" result="lit"/>
-        <feDropShadow in="lit" dx="0" dy="${flat?5:11}" stdDeviation="${flat?5:8}" flood-color="#6B4A3A" flood-opacity=".3"/>
-      </filter>
-    </defs>
-    <rect width="${W}" height="${H}" fill="${flat?"#F7EEE7":"#FFF8F2"}"/>
-    ${flat?"":`<rect y="${hylle}" width="${W}" height="${H-hylle}" fill="#EED8C6"/><rect y="${hylle}" width="${W}" height="5" fill="#E3C6B0"/>`}
-    <text x="${W/2}" y="${y}" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="${fs}" text-anchor="middle" letter-spacing="${Math.round(fs*.09)}"
-      fill="url(#${id}g)" stroke="url(#${id}g)" stroke-width="${Math.round(fs*.16)}" stroke-linejoin="round" paint-order="stroke" filter="url(#${id}b)">${esc}</text>
-  </svg>`;
+const FL_FIL = {"Æ":"AE","Ø":"OE","Å":"AA"};
+const FL_SERIE = {"PLA Matte":"Matte","PLA Basic":"Blanke","PLA Pure":"Pure","PLA Silk+":"Silke","PLA Translucent":"Gjennomskinnelige","PLA Marble":"Marmor","PLA Wood":"Tre","PLA Glow":"Selvlysende"};
+/* Utgangsmiks: pastell og farger som popper, bare farger på lager */
+const FL_MIKS = [11201, 11601, 11400, 10204, 11700, 11502, 11300, 17200, 17600, 13507];
+
+const flFarge = kode => FL_FARGER.find(f => f.kode === kode);
+const flLager = FL_FARGER.filter(f => f.lager);
+
+/* ---------- farging av Blender-bildene ---------- */
+const flBilder = {};
+function flLast(b){
+  if(!flBilder[b]){
+    flBilder[b] = new Promise((ok, feil) => {
+      const im = new Image(); im.onload = () => ok(im); im.onerror = feil;
+      im.src = "/bilder/fluffy/" + (FL_FIL[b] || b) + ".webp";
+    });
+  }
+  return flBilder[b];
+}
+const flCache = {};
+async function flFarget(b, f){
+  const nokkel = b + f.kode;
+  if(flCache[nokkel]) return flCache[nokkel];
+  const im = await flLast(b);
+  const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const x = c.getContext("2d"); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  const h = parseInt(f.hex.slice(1), 16), R = h >> 16, G = h >> 8 & 255, B = h & 255;
+  const lum = (0.299*R + 0.587*G + 0.114*B) / 255;
+  const glans = f.serie === "PLA Silk+" ? 0.5 : f.serie === "PLA Matte" ? 0.2 : 0.35;
+  const alfa = f.serie === "PLA Translucent" ? 0.82 : 1;
+  for(let i = 0; i < p.length; i += 4){
+    if(!p[i+3]) continue;
+    const s = p[i] / 212;                       /* lys/skygge fra Blender, 1 = flate i fullt lys */
+    const lys = Math.max(0, s - 0.97) * 255 * glans * 3 + (1 - lum) * 38 * Math.max(0, s - 0.8);
+    p[i]   = Math.min(255, R * Math.min(s, 1.05) + lys);
+    p[i+1] = Math.min(255, G * Math.min(s, 1.05) + lys);
+    p[i+2] = Math.min(255, B * Math.min(s, 1.05) + lys);
+    p[i+3] = p[i+3] * alfa;
+  }
+  x.putImageData(d, 0, 0);
+  return flCache[nokkel] = c.toDataURL();
+}
+
+/* ---------- tilstand ---------- */
+const fl = {
+  tekst: "EMMA",
+  modus: "hver",          /* "hver" = egen farge per bokstav, "alle" = én farge */
+  felles: 11201,
+  farger: [],             /* fargekode per bokstavposisjon (uten mellomrom) */
+  valgt: 0                /* hvilken bokstav som får neste farge */
+};
+const flRen = t => t.toUpperCase().replace(/[^A-ZÆØÅ ]/g, "").slice(0, 14);
+const flBokstaver = () => [...fl.tekst].filter(b => b !== " ");
+function flFyll(){
+  const n = flBokstaver().length;
+  while(fl.farger.length < n) fl.farger.push(FL_MIKS[fl.farger.length % FL_MIKS.length]);
+  fl.farger.length = n;
+  if(fl.valgt >= n) fl.valgt = Math.max(0, n - 1);
+}
+const flFargeFor = i => flFarge(fl.modus === "alle" ? fl.felles : fl.farger[i]);
+
+/* ---------- tegning ---------- */
+let flTegnNr = 0;
+async function flTegn(){
+  const nr = ++flTegnNr, hylle = document.getElementById("fl-hylle");
+  const type = document.querySelector("input[name=fl-type]:checked").value;
+  hylle.classList.toggle("vegg", type === "vegg");
+  let i = 0;
+  const deler = await Promise.all([...fl.tekst].map(async b => {
+    if(b === " ") return `<span class="fl-mellom" aria-hidden="true"></span>`;
+    const idx = i++, f = flFargeFor(idx), src = await flFarget(b, f);
+    const aktiv = fl.modus === "hver" && idx === fl.valgt;
+    return `<button type="button" class="fl-b${aktiv ? " aktiv" : ""}" data-i="${idx}" title="${b}: ${f.navn}" aria-label="Bokstav ${b}, ${f.navn}${fl.modus === "hver" ? ". Trykk for å velge farge" : ""}"><img src="${src}" alt=""></button>`;
+  }));
+  if(nr !== flTegnNr) return;
+  hylle.innerHTML = deler.join("") || `<span class="fl-tom">Skriv et navn</span>`;
+}
+
+function flPalett(){
+  const grupper = {};
+  for(const f of FL_FARGER){ const g = f.lager ? f.serie : "bestilles"; (grupper[g] = grupper[g] || []).push(f); }
+  const prikk = f => `<button type="button" class="fl-prikk${f.serie === "PLA Translucent" ? " gjennom" : ""}${f.serie === "PLA Silk+" ? " silke" : ""}" data-kode="${f.kode}" style="--c:${f.hex}" title="${f.navn} · ${f.serie}" aria-label="${f.navn}, ${f.serie}${f.lager ? "" : ", bestilles inn"}"></button>`;
+  const rekke = ["PLA Matte","PLA Pure","PLA Basic","PLA Silk+","PLA Translucent","PLA Marble","PLA Wood","PLA Glow"];
+  let html = rekke.filter(s => grupper[s]).map(s => `<div class="fl-gruppe"><span class="fl-gnavn">${FL_SERIE[s]}</span><div class="fl-prikker">${grupper[s].map(prikk).join("")}</div></div>`).join("");
+  if(grupper.bestilles) html += `<details class="fl-mer"><summary>Flere farger som kan bestilles inn (${grupper.bestilles.length})</summary><p class="fl-note">Disse har jeg ikke på lager. De bestilles fra Bambu Lab, så leveringstiden blir lengre. Du får dato i ordrebekreftelsen.</p><div class="fl-prikker">${grupper.bestilles.map(prikk).join("")}</div></details>`;
+  document.getElementById("fl-palett").innerHTML = html;
+}
+
+function flOppdater(){
+  flFyll();
+  const type = document.querySelector("input[name=fl-type]:checked").value;
+  const bokst = flBokstaver(), antall = bokst.length;
+  document.querySelectorAll("#fl-palett .fl-prikk").forEach(el => {
+    const k = +el.dataset.kode, på = fl.modus === "alle" ? k === fl.felles : k === fl.farger[fl.valgt];
+    el.classList.toggle("på", på); el.setAttribute("aria-pressed", på);
+  });
+  const aktiv = flFargeFor(fl.modus === "alle" ? 0 : fl.valgt);
+  document.getElementById("fl-hint").textContent = fl.modus === "hver"
+    ? (antall ? `Velg farge til «${bokst[fl.valgt]}». Trykk på en bokstav i bildet for å bytte bokstav.` : "")
+    : "Fargen brukes på hele navnet.";
+  document.getElementById("fl-fargenavn").innerHTML = aktiv ? `<b>${aktiv.navn}</b> · ${aktiv.serie}${aktiv.lager ? "" : " · bestilles inn (lengre leveringstid)"}` : "";
+  document.getElementById("fl-info").textContent = `${antall} ${antall === 1 ? "bokstav" : "bokstaver"} · ${FL_TYPER[type]}`;
+  document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall, type)) : "";
+  const timer = antall * 4, dogn = Math.ceil(timer / 24);
+  document.getElementById("fl-tid").textContent = antall ? `Hver bokstav printes for seg og tar ca. 4 timer, så dette navnet tar ca. ${timer} timer å lage${timer > 24 ? ` (ca. ${dogn} døgn)` : ""} før det sendes.` : "";
+  const pp = FL_PRIS[type]; document.getElementById("fl-prisinfo").textContent = `${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 6 bokstaver. Frakt kommer i tillegg.`;
+  const bestilles = bokst.some((b, i) => !flFargeFor(i).lager);
+  document.getElementById("fl-bestillesinfo").hidden = !bestilles;
+  /* bestillingslenke */
+  const linjer = fl.modus === "alle"
+    ? [`Farge: ${aktiv ? aktiv.navn + " (" + aktiv.serie + ")" : ""}`]
+    : ["Farger:", ...bokst.map((b, i) => { const f = flFargeFor(i); return `  ${i + 1}. ${b} – ${f.navn} (${f.serie})${f.lager ? "" : " – bestilles inn"}`; })];
+  const tekst = `Fluffy bokstaver\nTekst: ${fl.tekst.trim()}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[type]}\n${linjer.join("\n")}\nPris: ${kr(flPris(antall, type))} + frakt\n\nØnsket leveringsdato: `;
+  document.getElementById("fl-bestill").href = "/?bestilling=" + encodeURIComponent(tekst) + "#bestill";
+  flTegn();
 }
 
 {
-  const fEl=document.getElementById("fl-farger");
-  fEl.innerHTML=FL_FARGER.map((f,i)=>`<label title="${f.navn}"><input type="radio" name="fl-farge" value="${i}" ${i===0?"checked":""} aria-label="${f.navn}"><span style="background:${f.hex}"></span></label>`).join("");
-  const tekstEl=document.getElementById("fl-tekst"), feil=document.getElementById("fl-feil");
-  const valgt=()=>({type:document.querySelector('input[name=fl-type]:checked').value, farge:FL_FARGER[+document.querySelector('input[name=fl-farge]:checked').value]});
-  function oppdater(){
-    const raw=tekstEl.value.toUpperCase(), ren=raw.replace(/[^A-ZÆØÅ ]/g,"");
-    feil.hidden = raw===ren; if(raw!==ren) feil.textContent="Bare bokstaver kan brukes. Tall og tegn skriver du i forespørselen.";
-    const v=valgt(), antall=ren.replace(/ /g,"").length;
-    document.getElementById("fl-svg").innerHTML=puff(ren||"A", v.farge.hex, v.type==="vegg");
-    document.getElementById("fl-info").textContent=`${antall} ${antall===1?"bokstav":"bokstaver"} · ${FL_TYPER[v.type]} · ${v.farge.navn}`;
-    document.getElementById("fl-fargenavn").textContent=v.farge.navn;
-    document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall,v.type)) : "";
-    const timer=antall*4, dogn=Math.ceil(timer/24); document.getElementById("fl-tid").textContent = antall ? `Hver bokstav printes for seg og tar ca. 4 timer, så dette navnet tar ca. ${timer} timer å lage${timer>24?` (ca. ${dogn} døgn)`:""} før det sendes.` : "";
-    const pp=FL_PRIS[v.type]; document.getElementById("fl-prisinfo").textContent=`${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 6 bokstaver. Frakt kommer i tillegg.`;
-  }
-  document.getElementById("fl-form").addEventListener("input",oppdater);
-  document.getElementById("fl-form").addEventListener("change",oppdater);
-  oppdater();
-  const btn=document.getElementById("fl-bestill");
-  function lenke(){
-    const v=valgt(), t=tekstEl.value.trim().toUpperCase(), antall=t.replace(/[^A-ZÆØÅ]/g,"").length;
-    const tekst=`Fluffy bokstaver\nTekst: ${t}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[v.type]}\nFarge: ${v.farge.navn}\nPris: ${kr(flPris(antall,v.type))} + frakt\n\nØnsket leveringsdato: `;
-    btn.href="/?bestilling="+encodeURIComponent(tekst)+"#bestill";
-  }
-  document.getElementById("fl-form").addEventListener("input",lenke);
-  document.getElementById("fl-form").addEventListener("change",lenke);
-  lenke();
+  flPalett();
+  const tekstEl = document.getElementById("fl-tekst"), feil = document.getElementById("fl-feil");
+  tekstEl.addEventListener("input", () => {
+    const raw = tekstEl.value.toUpperCase(), ren = flRen(raw);
+    feil.hidden = raw.replace(/[^A-ZÆØÅ ]/g, "") === raw;
+    if(!feil.hidden) feil.textContent = "Bare bokstaver kan brukes. Tall og tegn skriver du i forespørselen.";
+    fl.tekst = ren; flOppdater();
+  });
+  document.querySelectorAll("input[name=fl-type]").forEach(el => el.addEventListener("change", flOppdater));
+  document.querySelectorAll("input[name=fl-modus]").forEach(el => el.addEventListener("change", () => {
+    fl.modus = document.querySelector("input[name=fl-modus]:checked").value;
+    if(fl.modus === "alle") fl.felles = fl.farger[fl.valgt] || fl.felles;
+    flOppdater();
+  }));
+  document.getElementById("fl-palett").addEventListener("click", e => {
+    const el = e.target.closest(".fl-prikk"); if(!el) return;
+    const k = +el.dataset.kode;
+    if(fl.modus === "alle") fl.felles = k;
+    else { fl.farger[fl.valgt] = k; const n = flBokstaver().length; if(fl.valgt < n - 1) fl.valgt++; }
+    flOppdater();
+  });
+  document.getElementById("fl-hylle").addEventListener("click", e => {
+    const el = e.target.closest(".fl-b"); if(!el || fl.modus !== "hver") return;
+    fl.valgt = +el.dataset.i; flOppdater();
+  });
+  document.getElementById("fl-bland").addEventListener("click", () => {
+    const pool = flLager.filter(f => ["PLA Matte","PLA Pure","PLA Basic","PLA Silk+"].includes(f.serie) && !/Black|Charcoal|Brown|Chocolate|Cocoa|White|Silver|Caramel|Latte|Terracotta/.test(f.navn));
+    const sm = [...pool].sort(() => Math.random() - 0.5);
+    fl.modus = "hver"; document.querySelector("input[name=fl-modus][value=hver]").checked = true;
+    fl.farger = flBokstaver().map((_, i) => sm[i % sm.length].kode);
+    flOppdater();
+  });
+  flOppdater();
 }
