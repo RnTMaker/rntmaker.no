@@ -15,20 +15,22 @@ const flLager = FL_FARGER.filter(f => f.lager);
 
 /* ---------- farging av Blender-bildene ---------- */
 const flBilder = {};
-function flLast(b){
-  if(!flBilder[b]){
-    flBilder[b] = new Promise((ok, feil) => {
+const flSett = () => document.querySelector("input[name=fl-type]:checked").value === "vegg" ? "vegg" : "hylle";
+function flLast(b, sett){
+  const k = sett + b;
+  if(!flBilder[k]){
+    flBilder[k] = new Promise((ok, feil) => {
       const im = new Image(); im.onload = () => ok(im); im.onerror = feil;
-      im.src = "/bilder/fluffy/" + (FL_FIL[b] || b) + ".webp";
+      im.src = "/bilder/fluffy/" + sett + "/" + (FL_FIL[b] || b) + ".webp";
     });
   }
-  return flBilder[b];
+  return flBilder[k];
 }
 const flCache = {};
 async function flFarget(b, f){
-  const nokkel = b + f.kode;
+  const sett = flSett(), nokkel = sett + b + f.kode;
   if(flCache[nokkel]) return flCache[nokkel];
-  const im = await flLast(b);
+  const im = await flLast(b, sett);
   const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
   const x = c.getContext("2d"); x.drawImage(im, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
@@ -82,7 +84,19 @@ async function flTegn(){
   }));
   if(nr !== flTegnNr) return;
   hylle.innerHTML = deler.join("") || `<span class="fl-tom">Skriv et navn</span>`;
+  hylle.querySelectorAll("img").forEach(im => im.complete || im.addEventListener("load", flSkaler, {once: true}));
+  flSkaler();
 }
+/* bokstavhøyde så hele navnet får plass uten å bli klemt */
+function flSkaler(){
+  const hylle = document.getElementById("fl-hylle"), imgs = [...hylle.querySelectorAll(".fl-b img")];
+  if(!imgs.length) return;
+  const mellom = hylle.querySelectorAll(".fl-mellom").length;
+  const bredde = hylle.clientWidth - 28 - imgs.length * 3;
+  const forhold = imgs.reduce((sum, im) => sum + (im.naturalWidth / im.naturalHeight || 0.8), 0) + mellom * 0.3;
+  hylle.style.setProperty("--fl-h", Math.max(16, Math.min(130, bredde / forhold)) + "px");
+}
+window.addEventListener("resize", flSkaler);
 
 function flPalett(){
   const grupper = {};
