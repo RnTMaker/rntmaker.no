@@ -294,6 +294,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <div id="fl-svg"></div>
           <div class="fl-meta"><span id="fl-info"></span><b id="fl-pris"></b></div>
           <p class="fl-note" id="fl-prisinfo"></p>
+          <p class="fl-note" id="fl-tid"></p>
         </div>
         <form class="fl-form" id="fl-form" onsubmit="return false">
           <fieldset>
@@ -602,6 +603,7 @@ function puff(tekst, farge, flat, kort, slice){
     document.getElementById("fl-info").textContent=`${antall} ${antall===1?"bokstav":"bokstaver"} · ${FL_TYPER[v.type]} · ${v.farge.navn}`;
     document.getElementById("fl-fargenavn").textContent=v.farge.navn;
     document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall,v.type)) : "";
+    const timer=antall*4, dogn=Math.ceil(timer/24); document.getElementById("fl-tid").textContent = antall ? `Hver bokstav printes for seg og tar ca. 4 timer, så dette navnet tar ca. ${timer} timer å lage${timer>24?` (ca. ${dogn} døgn)`:""} før det sendes.` : "";
     const pp=FL_PRIS[v.type]; document.getElementById("fl-prisinfo").textContent=`${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 6 bokstaver. Frakt kommer i tillegg.`;
   }
   document.getElementById("fl-form").addEventListener("input",oppdater);
