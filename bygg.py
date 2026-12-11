@@ -33,64 +33,45 @@ RETUR = {
     "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
 }
 
-SYKKEL = [
+SPORT = [
     {
         "slug": "bottle-secureloop",
+        "under": "triatlon",
         "navn": "Bottle Secureloop",
         "kort": "Sikring for flasken i BTA- eller BTS-holder",
         "pris": 199,
         "bilde": "bottle-secureloop.jpg",
-        "alt": "Bottle Secureloop, flaskesikring i PETG med strikk, montert på en flaskeholder",
+        "alt": "Bottle Secureloop, flaskesikring i PETG med strikk, på korken til en sykkelflaske",
+        "bilde2": "dare-tsrf-bta.jpg",
+        "alt2": "To flasker i holder mellom aerobarene på en Dare TSRf, der Bottle Secureloop er testet",
         "fil": "https://makerworld.com/en/models/3296181-bottle-secureloop",
-        "meta": "Bottle Secureloop holder flasken på plass i BTA- og BTS-holderen. PETG, 3 mm strikk, tre størrelser feste. 199 kr. Designet og printet i Oslo.",
+        "meta": "Bottle Secureloop holder flasken på plass i BTA- og BTS-holderen. Universelle hull, PETG, 3 mm strikk. 199 kr. Designet og printet i Oslo.",
         "ingress": "En liten sikring som holder flasken på plass i holderen mellom aerobarene (BTA) eller bak setet (BTS). Flasken blir sittende når veien er humpete, og du får den ut med én hånd.",
-        "fakta": [("Pris", "199 kr"), ("Materiale", "PETG"), ("Feste", "Tre størrelser"), ("Strikk", "3 mm"), ("Print selv", "Gratis fil på MakerWorld")],
+        "fakta": [("Pris", "199 kr"), ("Materiale", "PETG"), ("Feste", "Tre størrelser, universelle hull"), ("Strikk", "3 mm"), ("Testet på", "Dare TSRf med Profile Design RM-10"), ("Print selv", "Gratis fil på MakerWorld")],
         "tekst": [
             "Flasker kan sprette ut av holderen på humper, kumlokk og skjøter i asfalten. En mistet flaske koster væske på langturen og kan gi straff i konkurranse.",
-            "Bottle Secureloop er printet i PETG, som tåler sol, regn og varme bedre enn PLA. Den kommer med tre størrelser feste og en strikk på 3 mm.",
+            "Hullåpningene er universelle, så Bottle Secureloop passer skruehullene på vanlige flaskeholdere. Den kommer med tre størrelser feste og en strikk på 3 mm, og er printet i PETG, som tåler sol, regn og varme bedre enn PLA.",
+            "Jeg har testet den på en Dare TSRf, med doble flaskeholdere fra Profile Design RM-10.",
         ],
         "passer": ["Triatlon og tempo med flaske mellom aerobarene (BTA)", "Flaskeholder bak setet (BTS)", "Langturer på dårlig vei"],
         "faq": [
-            ("Hvilke flaskeholdere passer den på?", "Den er laget for vanlige flaskeholdere i BTA- og BTS-oppsett, og kommer med tre størrelser feste."),
+            ("Passer den på flaskeholderen min?", "Ja, så lenge flaskeholderen har vanlige skruehull. Hullåpningene er universelle, og den kommer med tre størrelser feste."),
+            ("Hva er den testet på?", "En Dare TSRf med doble flaskeholdere fra Profile Design RM-10."),
             ("Hva er den laget av?", "PETG, med en strikk på 3 mm."),
             ("Kan jeg printe den selv?", "Ja. Filen ligger gratis på MakerWorld."),
             ("Kan jeg returnere den?", "Ja. Du har 14 dagers angrerett på ferdige produkter fra butikken."),
         ],
-        "relatert": ["dare-tsrf-bta", "hjulstotte-rulle"],
     },
     {
-        "slug": "dare-tsrf-bta",
-        "navn": "Dare TSRf BTA",
-        "kort": "Flaskeholderfeste mellom aerobarene",
-        "pris": 590,
-        "bilde": "dare-tsrf-bta.jpg",
-        "alt": "Dare TSRf BTA, 3D-printet feste for flaskeholder mellom aerobarene",
-        "fil": "https://makerworld.com/en/models/3296053-dare-tsrf-bta",
-        "meta": "Feste for flaskeholder mellom aerobarene på Dare TSRf. Universelle hull for flaskeholderskruer, PETG med M5-muttere. 590 kr.",
-        "ingress": "Et feste som setter flaskeholderen mellom aerobarene på Dare TSRf. Hullene er universelle, så du kan skru på flaskeholderen du allerede har.",
-        "fakta": [("Pris", "590 kr"), ("Materiale", "PETG"), ("Muttere", "Innpressede M5"), ("Flaskeholder", "Universelle skruehull"), ("Testet med", "Profile Design RM-10"), ("Print selv", "Gratis fil på MakerWorld")],
-        "tekst": [
-            "Festet er laget for cockpiten på Dare TSRf. Hullåpningene for flaskeholderen er universelle, så de passer skruehullene på vanlige flaskeholdere.",
-            "Det er printet i PETG med innpressede M5-muttere. Jeg har testet det med Profile Design RM-10.",
-        ],
-        "passer": ["Dare TSRf med aerobarer", "Triatlon og tempo der flasken skal sitte foran", "Deg som vil bruke flaskeholderen du allerede har"],
-        "faq": [
-            ("Passer flaskeholderen min?", "Ja, så lenge den har vanlige skruehull. Hullåpningene i festet er universelle."),
-            ("Hva er det testet med?", "Profile Design RM-10."),
-            ("Passer det andre sykler enn Dare TSRf?", "Festet er laget for Dare TSRf. Skriv hvilken sykkel og cockpit du har i bestillingen, så sjekker jeg målene."),
-            ("Kan jeg printe det selv?", "Ja. Filen ligger gratis på MakerWorld."),
-        ],
-        "relatert": ["bottle-secureloop", "hjulstotte-rulle"],
-    },
-    {
-        "slug": "hjulstotte-rulle",
+        "slug": "hjulstotte-for-rulle",
+        "under": "sykkel",
         "navn": "Hjulstøtte for rulle",
         "kort": "Støtte for forhjulet når sykkelen står på rulle",
         "pris": None,
         "bilde": "hjulstativ-svart.jpg",
         "bilde2": "hjulstativ-lys.jpg",
-        "alt": "Svart hjulstøtte for rulle med RnT Maker-logo, med forhjulet til en landeveissykkel",
-        "alt2": "Lys hjulstøtte for rulle med forhjulet til en landeveissykkel",
+        "alt": "Svart hjulstøtte for rulle med RnT Maker-logo",
+        "alt2": "Lys hjulstøtte for rulle",
         "fil": None,
         "meta": "Hjulstøtte for forhjulet når sykkelen står på rulle. For landeveishjul med dekk opp til 29 mm. Lys, eller svart med RnT Maker-logo.",
         "ingress": "En støtte for forhjulet når sykkelen står på rulle innendørs. Den holder hjulet stødig og i riktig høyde.",
@@ -104,11 +85,10 @@ SYKKEL = [
             ("Hvilke farger finnes?", "Lys, eller svart med RnT Maker-logo."),
             ("Hva koster den?", "Ta kontakt, så får du pris og frakt før noe er bindende."),
         ],
-        "relatert": ["bottle-secureloop", "dare-tsrf-bta"],
     },
 ]
-
-KAT_SYKKEL = {"navn": "Sykkel og triatlon", "url": "/sykkel-og-triatlon/"}
+UNDER = {"sykkel": "Sykkel", "triatlon": "Triatlon"}
+KAT = {"navn": "Sport", "url": "/sport/"}
 
 e = html.escape
 
@@ -184,7 +164,7 @@ def side(sti, tittel, beskrivelse, bilde, innhold, ekstra_ld="", ekstra_js=""):
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a href="/#kategorier">Butikk</a>
       <a href="/fluffy-bokstaver/">Fluffy bokstaver</a>
-      <a href="/sykkel-og-triatlon/">Sykkel og triatlon</a>
+      <a href="/sport/">Sport</a>
       <a href="/#vilkar">Vilkår</a>
       <a href="/#bestill" class="nav-cta">Bestill</a>
     </nav>
@@ -204,7 +184,7 @@ def side(sti, tittel, beskrivelse, bilde, innhold, ekstra_ld="", ekstra_js=""):
       <strong>Butikk</strong>
       <ul>
         <li><a href="/fluffy-bokstaver/">Fluffy bokstaver</a></li>
-        <li><a href="/sykkel-og-triatlon/">Sykkel og triatlon</a></li>
+        <li><a href="/sport/">Sport</a></li>
         <li><a href="/#kategorier">Alle kategorier</a></li>
       </ul>
     </div>
@@ -241,8 +221,8 @@ def bestill_lenke(tekst):
 
 
 def produktside(p):
-    sti = f"{KAT_SYKKEL['url']}{p['slug']}/"
-    crumbs, crumbs_ld = brodsmuler([("Forside", "/"), (KAT_SYKKEL["navn"], KAT_SYKKEL["url"]), (p["navn"], sti)])
+    sti = f"{KAT['url']}{p['under']}/{p['slug']}/"
+    crumbs, crumbs_ld = brodsmuler([("Forside", "/"), (KAT["navn"], KAT["url"]), (UNDER[p["under"]], KAT["url"] + "#" + p["under"]), (p["navn"], sti)])
     faq, faq_ld = faq_html(p["faq"])
     fakta = "".join(f"<li><b>{e(k)}</b>{e(v)}</li>" for k, v in p["fakta"])
     tekst = "".join(f"<p>{e(t)}</p>" for t in p["tekst"])
@@ -255,9 +235,9 @@ def produktside(p):
     ekstra_bilde = ""
     if p.get("bilde2"):
         ekstra_bilde = f'<div class="prod-img" style="margin-top:16px"><img src="/bilder/{p["bilde2"]}" alt="{e(p["alt2"])}" loading="lazy"></div>'
-    rel = [q for q in SYKKEL if q["slug"] in p["relatert"]]
+    rel = [q for q in SPORT if q["slug"] != p["slug"]]
     relatert = "".join(
-        f'<a class="item" href="{KAT_SYKKEL["url"]}{q["slug"]}/" style="text-decoration:none"><div class="item-img"><img src="/bilder/{q["bilde"]}" alt="{e(q["alt"])}" loading="lazy"></div><div class="item-body"><h3>{e(q["navn"])}</h3><p>{e(q["kort"])}</p><span class="price">{kr(q["pris"]) if q["pris"] else "Ta kontakt for pris"}</span></div></a>'
+        f'<a class="item" href="{KAT["url"]}{q["under"]}/{q["slug"]}/" style="text-decoration:none"><div class="item-img"><img src="/bilder/{q["bilde"]}" alt="{e(q["alt"])}" loading="lazy"></div><div class="item-body"><h3>{e(q["navn"])}</h3><p>{e(q["kort"])}</p><span class="price">{kr(q["pris"]) if q["pris"] else "Ta kontakt for pris"}</span></div></a>'
         for q in rel
     )
     innhold = f"""
@@ -295,7 +275,7 @@ def produktside(p):
 </section>
 <section style="padding-top:0">
   <div class="wrap">
-    <h2 style="font-size:1.8rem;margin-bottom:20px">Mer til sykkelen</h2>
+    <h2 style="font-size:1.8rem;margin-bottom:20px">Mer innen sport</h2>
     <div class="related">{relatert}</div>
   </div>
 </section>
@@ -327,15 +307,23 @@ def produktside(p):
 
 
 def kategoriside():
-    sti = KAT_SYKKEL["url"]
-    crumbs, crumbs_ld = brodsmuler([("Forside", "/"), (KAT_SYKKEL["navn"], sti)])
-    kort = "".join(
-        f'<a class="item" href="{sti}{p["slug"]}/" style="text-decoration:none"><div class="item-img"><img src="/bilder/{p["bilde"]}" alt="{e(p["alt"])}" loading="lazy"></div><div class="item-body"><h3>{e(p["navn"])}</h3><p>{e(p["kort"])}</p><div class="item-foot"><span class="price">{kr(p["pris"]) if p["pris"] else "Ta kontakt for pris"}</span><span class="btn small">Se produktet</span></div></div></a>'
-        for p in SYKKEL
-    )
+    sti = KAT["url"]
+    crumbs, crumbs_ld = brodsmuler([("Forside", "/"), (KAT["navn"], sti)])
+
+    def kort(p):
+        url = f'{sti}{p["under"]}/{p["slug"]}/'
+        pris = kr(p["pris"]) if p["pris"] else "Ta kontakt for pris"
+        return (f'<a class="item" href="{url}" style="text-decoration:none"><div class="item-img"><img src="/bilder/{p["bilde"]}" alt="{e(p["alt"])}" loading="lazy"></div>'
+                f'<div class="item-body"><h3>{e(p["navn"])}</h3><p>{e(p["kort"])}</p><div class="item-foot"><span class="price">{pris}</span><span class="btn small">Se produktet</span></div></div></a>')
+
+    deler = ""
+    intro = {"sykkel": "Til trening på rulle innendørs.", "triatlon": "Til triatlon og tempo, testet på en Dare TSRf."}
+    for u, navn in UNDER.items():
+        varer = "".join(kort(p) for p in SPORT if p["under"] == u)
+        deler += f'<section id="{u}" style="padding-top:24px"><div class="wrap"><h2 style="font-size:1.8rem">{navn}</h2><p class="sec-intro" style="margin-bottom:20px">{intro[u]}</p><div class="grid">{varer}</div></div></section>'
     faq_liste = [
-        ("Hva er utstyret laget av?", "Utstyret som sitter på sykkelen ute, er printet i PETG. Det tåler sol, regn og varme bedre enn PLA."),
-        ("Kan jeg printe utstyret selv?", "Bottle Secureloop og Dare TSRf BTA ligger som gratis filer på MakerWorld."),
+        ("Hva er utstyret laget av?", "Bottle Secureloop er printet i PETG, som tåler sol, regn og varme bedre enn PLA."),
+        ("Kan jeg printe utstyret selv?", "Bottle Secureloop ligger som gratis fil på MakerWorld."),
         ("Hvor sender dere?", "Med Posten/Bring i hele Norge. Ferdige varer sendes innen 3–5 virkedager etter betaling."),
         ("Trenger du noe annet til sykkelen?", "Send en forespørsel med bilde og mål, så får du forslag og pris før noe printes."),
     ]
@@ -343,13 +331,12 @@ def kategoriside():
     innhold = f"""
 <div class="wrap">{crumbs}</div>
 <div class="page-head"><div class="wrap">
-  <h1>Sykkel og triatlon</h1>
-  <p class="lead">Sykkelutstyr jeg har designet og testet: flaskesikring, feste for flaskeholder mellom aerobarene og hjulstøtte til rulletrening. Designet og printet i Oslo.</p>
+  <h1>Sport</h1>
+  <p class="lead">Utstyr til sykkel og triatlon som jeg har designet og testet. Designet og printet i Oslo.</p>
+  <p style="margin-top:14px"><a class="btn small ghost" href="#sykkel">Sykkel</a> <a class="btn small ghost" href="#triatlon">Triatlon</a></p>
 </div></div>
-<section>
-  <div class="wrap"><div class="grid">{kort}</div></div>
-</section>
-<section style="padding-top:0">
+{deler}
+<section style="padding-top:24px">
   <div class="wrap">
     <h2 style="font-size:1.8rem;margin-bottom:8px">Spørsmål og svar</h2>
     {faq}
@@ -360,13 +347,13 @@ def kategoriside():
         "@context": "https://schema.org",
         "@type": "ItemList",
         "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "url": DOMENE + sti + p["slug"] + "/", "name": p["navn"]} for i, p in enumerate(SYKKEL)
+            {"@type": "ListItem", "position": i + 1, "url": DOMENE + sti + p["under"] + "/" + p["slug"] + "/", "name": p["navn"]} for i, p in enumerate(SPORT)
         ],
     }
     return side(
         sti,
-        "Sykkel og triatlon: flaskesikring og BTA-feste | RnT Maker",
-        "3D-printet sykkelutstyr designet i Oslo: Bottle Secureloop (199 kr), Dare TSRf BTA (590 kr) og hjulstøtte for rulle. PETG, gratis filer på MakerWorld.",
+        "Sport: utstyr til sykkel og triatlon | RnT Maker",
+        "3D-printet sportsutstyr designet i Oslo: Bottle Secureloop flaskesikring til triatlon (199 kr) og hjulstøtte for rulle. Sendes i hele Norge.",
         "bottle-secureloop.jpg",
         innhold,
         crumbs_ld + "\n" + faq_ld + "\n" + jsonld(liste_ld),
@@ -526,7 +513,7 @@ if __name__ == "__main__":
     stier = ["/"]
     stier.append(fluffyside())
     stier.append(kategoriside())
-    for p in SYKKEL:
+    for p in SPORT:
         stier.append(produktside(p))
     sitemap(stier)
     print("\n".join(stier))

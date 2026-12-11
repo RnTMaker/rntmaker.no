@@ -230,7 +230,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a href="#kategorier">Butikk</a>
       <a href="/fluffy-bokstaver/">Fluffy bokstaver</a>
-      <a href="/sykkel-og-triatlon/">Sykkel og triatlon</a>
+      <a href="/sport/">Sport</a>
       <a href="#prosess">Slik jobber jeg</a>
       <a href="#om">Om</a>
       <a href="#vilkar">Vilkår</a>
@@ -254,7 +254,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <a href="#kategori-jul"><img src="bilder/julenisse.jpg" alt="" loading="lazy"><b>Jul</b><small>Julepynt</small></a>
         <a href="#kategori-planter"><img src="bilder/hourglass-pot.jpg" alt="" loading="lazy"><b>Planter</b><small>Potter og støtter</small></a>
         <a href="#kategori-interior"><img src="bilder/lattice-tripod-lamp.jpg" alt="" loading="lazy"><b>Interiør</b><small>Lampeskjerm</small></a>
-        <a href="/sykkel-og-triatlon/"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sykkel og triatlon</b><small>Utstyr til sykkel</small></a>
+        <a href="/sport/"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sport</b><small>Sykkel og triatlon</small></a>
       </nav>
       <div class="hero-row">
         <p class="hero-lead">Egne design, printet lag for lag. Kjøp ferdige produkter, last ned filene, eller få noe laget akkurat til ditt behov.</p>
@@ -278,7 +278,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <button type="button" data-filter="jul" aria-pressed="false">Jul</button>
           <button type="button" data-filter="planter" aria-pressed="false">Planter</button>
           <button type="button" data-filter="interior" aria-pressed="false">Interiør</button>
-          <button type="button" data-filter="sykkel" aria-pressed="false">Sykkel og triatlon</button>
+          <button type="button" data-filter="sykkel" aria-pressed="false">Sport</button>
         </div>
       </div>
       <div class="grid" id="produkter" aria-live="polite"></div>
@@ -467,7 +467,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <strong>Info</strong>
       <ul>
         <li><a href="/fluffy-bokstaver/">Fluffy bokstaver</a></li>
-        <li><a href="/sykkel-og-triatlon/">Sykkel og triatlon</a></li>
+        <li><a href="/sport/">Sport</a></li>
         <li><a href="#vilkar">Kjøpsvilkår</a></li>
         <li><a href="#bestill">Spesialbestilling</a></li>
       </ul>
@@ -484,7 +484,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    kjop: lenke til betaling (Payhip/Stripe). Tom = "Bestill på e-post".
    ========================================================= */
 const PRODUKTER = [
-  // kat: "jul" | "planter" | "interior" | "sykkel". pris: null = "Spør om pris"
+  // kat: "jul" | "planter" | "interior" | "sykkel" (vises som Sport, egen side /sport/). pris: null = "Spør om pris"
   {navn:"Julenisse og juletre", kat:"jul", tekst:"Nisse og riflet juletre til hylla eller vinduskarmen. Printes i fargene du ønsker.", pris:null, bilde:"bilder/julenisse.jpg"},
   {navn:"Reinsdyr", kat:"jul", tekst:"Reinsdyr til julepynten, passer sammen med nissen og juletreet.", pris:null, bilde:"bilder/reinsdyr.jpg"},
   {navn:"Julekrybbe", kat:"jul", tekst:"Stilren julekrybbe i ett stykke, printet i terrakotta marmor-filament.", pris:null, bilde:"bilder/julekrybbe.jpg"},
@@ -494,10 +494,9 @@ const PRODUKTER = [
   {navn:"Ribbet plantepotte", kat:"planter", tekst:"Potte med myke, ribbede former. Finnes i flere farger og størrelser.", pris:null, bilde:"bilder/ribbet-potte.jpg"},
   {navn:"Mosestang", kat:"planter", tekst:"Plantestøtte for klatreplanter som monstera, som kan fylles med mose.", pris:null, bilde:"bilder/mosestang.jpg"},
   {navn:"Lattice Tripod Lamp", kat:"interior", tekst:"Lampeskjerm i diamantmønster med trebent fot, 43,5 cm høy. Selges uten elektrisk del: passer et vanlig CE-merket E27-lampesett, som du kjøper selv.", pris:990, bilde:"bilder/lattice-tripod-lamp.jpg", fil:"https://makerworld.com/en/models/3299397-lattice-tripod-lamp"},
-  {navn:"Bottle Secureloop", side:"/sykkel-og-triatlon/bottle-secureloop/", kat:"sykkel", tekst:"Sikring for flaske i BTA- eller BTS-holder, så du aldri mister flasken i løp. Tre størrelser feste, 3 mm strikk. Printet i PETG.", pris:199, bilde:"bilder/bottle-secureloop.jpg", fil:"https://makerworld.com/en/models/3296181-bottle-secureloop"},
-  {navn:"Dare TSRf BTA", side:"/sykkel-og-triatlon/dare-tsrf-bta/", kat:"sykkel", tekst:"Flaskeholder mellom aerobarene for Dare TSRf. Kan passe andre cockpiter, sjekk mål. Printet i PETG med innpressede M5-muttere.", pris:590, bilde:"bilder/dare-tsrf-bta.jpg", fil:"https://makerworld.com/en/models/3296053-dare-tsrf-bta"},
-  {navn:"Hjulstøtte for rulle, lys", side:"/sykkel-og-triatlon/hjulstotte-rulle/", kat:"sykkel", tekst:"Hjulstøtte for forhjulet når sykkelen står på rulle. Tilpasset landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-lys.jpg"},
-  {navn:"Hjulstøtte for rulle, svart", side:"/sykkel-og-triatlon/hjulstotte-rulle/", kat:"sykkel", tekst:"Samme hjulstøtte i svart, med RnT Maker-logo. For landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-svart.jpg"}
+  {navn:"Bottle Secureloop", side:"/sport/triatlon/bottle-secureloop/", kat:"sykkel", tekst:"Sikring for flaske i BTA- eller BTS-holder, så du aldri mister flasken i løp. Tre størrelser feste, 3 mm strikk. Printet i PETG.", pris:199, bilde:"bilder/bottle-secureloop.jpg", fil:"https://makerworld.com/en/models/3296181-bottle-secureloop"},
+  {navn:"Hjulstøtte for rulle, lys", side:"/sport/sykkel/hjulstotte-for-rulle/", kat:"sykkel", tekst:"Hjulstøtte for forhjulet når sykkelen står på rulle. Tilpasset landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-lys.jpg"},
+  {navn:"Hjulstøtte for rulle, svart", side:"/sport/sykkel/hjulstotte-for-rulle/", kat:"sykkel", tekst:"Samme hjulstøtte i svart, med RnT Maker-logo. For landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-svart.jpg"}
 ];
 
 const FARGER = ["#2747D8","#C8562E","#2E9E6B","#F2C230","#141A26"];
@@ -544,7 +543,7 @@ function tegn(filter){
 
 /* Butikken vises bare når en kategori er valgt (fane), ikke på forsiden */
 function visKategori(k, hopp){
-  const egen={fluffy:"/fluffy-bokstaver/",sykkel:"/sykkel-og-triatlon/"}[k];
+  const egen={fluffy:"/fluffy-bokstaver/",sykkel:"/sport/"}[k];
   if(egen){ location.href=egen; return; }
   const butikk=document.getElementById("butikk"), fluffy=document.getElementById("fluffy"), grid=document.getElementById("produkter");
   if(!document.querySelector(`.filters button[data-filter="${k}"]`)) return;
