@@ -10,6 +10,8 @@
 <meta property="og:url" content="https://rntmaker.no">
 <link rel="canonical" href="https://rntmaker.no/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://rntmaker.no/bilder/hero-bred.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://rntmaker.no/#org", "name": "RnT Maker", "url": "https://rntmaker.no/", "description": "Lite design- og 3D-printverksted i Oslo. Egne design printet i PLA, PETG og TPU. Ferdige produkter, gratis filer og spesialbestilling.", "email": "rntmaker@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO"}, "areaServed": {"@type": "Country", "name": "Norge"}, "sameAs": ["https://www.instagram.com/rntmaker/", "https://makerworld.com/en/@TomasT"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
@@ -227,7 +229,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a href="#kategorier">Butikk</a>
-      <a href="#kategori-fluffy">Fluffy bokstaver</a>
+      <a href="/fluffy-bokstaver/">Fluffy bokstaver</a>
+      <a href="/sykkel-og-triatlon/">Sykkel og triatlon</a>
       <a href="#prosess">Slik jobber jeg</a>
       <a href="#om">Om</a>
       <a href="#vilkar">Vilkår</a>
@@ -247,11 +250,11 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         </picture>
       </div>
       <nav class="kat" id="kategorier" aria-label="Velg kategori">
-        <a href="#kategori-fluffy"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
+        <a href="/fluffy-bokstaver/"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
         <a href="#kategori-jul"><img src="bilder/julenisse.jpg" alt="" loading="lazy"><b>Jul</b><small>Julepynt</small></a>
         <a href="#kategori-planter"><img src="bilder/hourglass-pot.jpg" alt="" loading="lazy"><b>Planter</b><small>Potter og støtter</small></a>
         <a href="#kategori-interior"><img src="bilder/lattice-tripod-lamp.jpg" alt="" loading="lazy"><b>Interiør</b><small>Lampeskjerm</small></a>
-        <a href="#kategori-sykkel"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sykkel og triatlon</b><small>Utstyr til sykkel</small></a>
+        <a href="/sykkel-og-triatlon/"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sykkel og triatlon</b><small>Utstyr til sykkel</small></a>
       </nav>
       <div class="hero-row">
         <p class="hero-lead">Egne design, printet lag for lag. Kjøp ferdige produkter, last ned filene, eller få noe laget akkurat til ditt behov.</p>
@@ -450,7 +453,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
   <div class="wrap">
     <div>
       <strong>RnT Maker</strong>
-      Design og 3D-printing<br>
+      Design og 3D-printing i Oslo. Sendes med Posten/Bring i hele Norge.<br>
       <a href="mailto:rntmaker@gmail.com">rntmaker@gmail.com</a>
     </div>
     <div>
@@ -463,6 +466,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <div>
       <strong>Info</strong>
       <ul>
+        <li><a href="/fluffy-bokstaver/">Fluffy bokstaver</a></li>
+        <li><a href="/sykkel-og-triatlon/">Sykkel og triatlon</a></li>
         <li><a href="#vilkar">Kjøpsvilkår</a></li>
         <li><a href="#bestill">Spesialbestilling</a></li>
       </ul>
@@ -489,10 +494,10 @@ const PRODUKTER = [
   {navn:"Ribbet plantepotte", kat:"planter", tekst:"Potte med myke, ribbede former. Finnes i flere farger og størrelser.", pris:null, bilde:"bilder/ribbet-potte.jpg"},
   {navn:"Mosestang", kat:"planter", tekst:"Plantestøtte for klatreplanter som monstera, som kan fylles med mose.", pris:null, bilde:"bilder/mosestang.jpg"},
   {navn:"Lattice Tripod Lamp", kat:"interior", tekst:"Lampeskjerm i diamantmønster med trebent fot, 43,5 cm høy. Selges uten elektrisk del: passer et vanlig CE-merket E27-lampesett, som du kjøper selv.", pris:990, bilde:"bilder/lattice-tripod-lamp.jpg", fil:"https://makerworld.com/en/models/3299397-lattice-tripod-lamp"},
-  {navn:"Bottle Secureloop", kat:"sykkel", tekst:"Sikring for flaske i BTA- eller BTS-holder, så du aldri mister flasken i løp. Tre størrelser feste, 3 mm strikk. Printet i PETG.", pris:199, bilde:"bilder/bottle-secureloop.jpg", fil:"https://makerworld.com/en/models/3296181-bottle-secureloop"},
-  {navn:"Dare TSRf BTA", kat:"sykkel", tekst:"Flaskeholder mellom aerobarene for Dare TSRf. Kan passe andre cockpiter, sjekk mål. Printet i PETG med innpressede M5-muttere.", pris:590, bilde:"bilder/dare-tsrf-bta.jpg", fil:"https://makerworld.com/en/models/3296053-dare-tsrf-bta"},
-  {navn:"Hjulstøtte for rulle, lys", kat:"sykkel", tekst:"Hjulstøtte for forhjulet når sykkelen står på rulle. Tilpasset landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-lys.jpg"},
-  {navn:"Hjulstøtte for rulle, svart", kat:"sykkel", tekst:"Samme hjulstøtte i svart, med RnT Maker-logo. For landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-svart.jpg"}
+  {navn:"Bottle Secureloop", side:"/sykkel-og-triatlon/bottle-secureloop/", kat:"sykkel", tekst:"Sikring for flaske i BTA- eller BTS-holder, så du aldri mister flasken i løp. Tre størrelser feste, 3 mm strikk. Printet i PETG.", pris:199, bilde:"bilder/bottle-secureloop.jpg", fil:"https://makerworld.com/en/models/3296181-bottle-secureloop"},
+  {navn:"Dare TSRf BTA", side:"/sykkel-og-triatlon/dare-tsrf-bta/", kat:"sykkel", tekst:"Flaskeholder mellom aerobarene for Dare TSRf. Kan passe andre cockpiter, sjekk mål. Printet i PETG med innpressede M5-muttere.", pris:590, bilde:"bilder/dare-tsrf-bta.jpg", fil:"https://makerworld.com/en/models/3296053-dare-tsrf-bta"},
+  {navn:"Hjulstøtte for rulle, lys", side:"/sykkel-og-triatlon/hjulstotte-rulle/", kat:"sykkel", tekst:"Hjulstøtte for forhjulet når sykkelen står på rulle. Tilpasset landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-lys.jpg"},
+  {navn:"Hjulstøtte for rulle, svart", side:"/sykkel-og-triatlon/hjulstotte-rulle/", kat:"sykkel", tekst:"Samme hjulstøtte i svart, med RnT Maker-logo. For landeveishjul med dekk opp til 29 mm.", pris:null, bilde:"bilder/hjulstativ-svart.jpg"}
 ];
 
 const FARGER = ["#2747D8","#C8562E","#2E9E6B","#F2C230","#141A26"];
@@ -528,7 +533,7 @@ function tegn(filter){
     return `<article class="item">
       <div class="item-img">${media}${tag}</div>
       <div class="item-body">
-        <h3>${p.navn}</h3>
+        <h3>${p.side?`<a href="${p.side}">${p.navn}</a>`:p.navn}</h3>
         <p>${p.tekst}</p>
         <div class="item-foot"><span class="price">${p.pris ? kr(p.pris) : "Pris på forespørsel"}</span>
           <a class="btn small" href="${href}" ${p.variant?`data-variant="${p.variant}"`:`data-produkt="${p.navn}"`} ${p.kjop?'rel="noopener" target="_blank"':''}>${knapp}</a></div>
@@ -539,6 +544,8 @@ function tegn(filter){
 
 /* Butikken vises bare når en kategori er valgt (fane), ikke på forsiden */
 function visKategori(k, hopp){
+  const egen={fluffy:"/fluffy-bokstaver/",sykkel:"/sykkel-og-triatlon/"}[k];
+  if(egen){ location.href=egen; return; }
   const butikk=document.getElementById("butikk"), fluffy=document.getElementById("fluffy"), grid=document.getElementById("produkter");
   if(!document.querySelector(`.filters button[data-filter="${k}"]`)) return;
   document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.filter===k));
@@ -650,6 +657,10 @@ const mb = document.querySelector(".menu-btn"), nav = document.getElementById("n
 mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
 nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); }));
 
+{ const q=new URLSearchParams(location.search).get("bestilling");
+  if(q){ document.getElementById("type").value="Kjøp av et produkt i butikken"; document.getElementById("beskrivelse").value=q;
+    setTimeout(()=>{document.getElementById("bestill").scrollIntoView();document.getElementById("navn").focus({preventScroll:true});},300); }
+}
 if(location.hash==="#takk"){
   const f = document.getElementById("bestillingsskjema");
   f.innerHTML = '<h3>Takk, forespørselen er sendt.</h3><p>Du får svar på e-post, vanligvis innen 2–3 dager.</p>';
