@@ -10,6 +10,9 @@ import json, os, html
 from datetime import date
 
 DOMENE = "https://rntmaker.no"
+# Sett til True når Tomas har godkjent Fluffy-siden (venter på sjekk i Blender)
+FLUFFY_LIVE = False
+FLUFFY_URL = "/fluffy-bokstaver/" if FLUFFY_LIVE else "/#kategori-fluffy"
 I_DAG = date.today().isoformat()
 
 ORG = {
@@ -163,7 +166,7 @@ def side(sti, tittel, beskrivelse, bilde, innhold, ekstra_ld="", ekstra_js=""):
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a href="/#kategorier">Butikk</a>
-      <a href="/fluffy-bokstaver/">Fluffy bokstaver</a>
+      <a href="{FLUFFY_URL}">Fluffy bokstaver</a>
       <a href="/sport/">Sport</a>
       <a href="/#vilkar">Vilkår</a>
       <a href="/#bestill" class="nav-cta">Bestill</a>
@@ -183,7 +186,7 @@ def side(sti, tittel, beskrivelse, bilde, innhold, ekstra_ld="", ekstra_js=""):
     <div>
       <strong>Butikk</strong>
       <ul>
-        <li><a href="/fluffy-bokstaver/">Fluffy bokstaver</a></li>
+        <li><a href="{FLUFFY_URL}">Fluffy bokstaver</a></li>
         <li><a href="/sport/">Sport</a></li>
         <li><a href="/#kategorier">Alle kategorier</a></li>
       </ul>
@@ -511,7 +514,8 @@ def sitemap(stier):
 
 if __name__ == "__main__":
     stier = ["/"]
-    stier.append(fluffyside())
+    if FLUFFY_LIVE:
+        stier.append(fluffyside())
     stier.append(kategoriside())
     for p in SPORT:
         stier.append(produktside(p))
