@@ -292,7 +292,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <div class="fl-grid">
         <div class="fl-preview" aria-live="polite">
           <div id="fl-svg"></div>
-          <div class="fl-meta"><span id="fl-info"></span><span>Pris på forespørsel</span></div>
+          <div class="fl-meta"><span id="fl-info"></span><b id="fl-pris"></b></div>
+          <p class="fl-note">50 kr per bokstav, 45 kr per bokstav fra 10 bokstaver. Frakt kommer i tillegg.</p>
         </div>
         <form class="fl-form" id="fl-form" onsubmit="return false">
           <fieldset>
@@ -306,7 +307,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
           <div class="field">
             <label for="fl-tekst">Navn eller ord</label>
             <input id="fl-tekst" maxlength="14" autocomplete="off" value="EMMA" spellcheck="false">
-            <p class="fl-note">Bokstavene A–Z. Trenger du Æ, Ø eller Å, skriv det i forespørselen.</p>
+            <p class="fl-note">Alle bokstaver A–Å, også Æ, Ø og Å. Mellomrom er gratis.</p>
             <p class="fl-feil" id="fl-feil" hidden></p>
           </div>
           <fieldset>
@@ -314,8 +315,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
             <div class="farger" id="fl-farger"></div>
             <p class="fl-note" id="fl-fargenavn"></p>
           </fieldset>
-          <div><button class="btn" type="button" id="fl-bestill">Be om pris på dette navnet</button></div>
-          <p class="fl-note">Du får pris og leveringstid på e-post før noe er bindende. Navnebokstaver lages etter dine ønsker, og angreretten gjelder derfor ikke.</p>
+          <div><button class="btn" type="button" id="fl-bestill">Bestill dette navnet</button></div>
+          <p class="fl-note">Du får ordrebekreftelse med totalpris, frakt og leveringstid på e-post før noe er bindende. Navnebokstaver lages etter dine ønsker, og angreretten gjelder derfor ikke.</p>
         </form>
       </div>
     </div>
@@ -556,11 +557,12 @@ const FL_FARGER = [
   {navn:"Lyseblå", hex:"#A9C8E4"}, {navn:"Lavendel", hex:"#C7B5E2"}, {navn:"Fersken", hex:"#F4B48E"},
   {navn:"Hvit", hex:"#F4F1EC"}, {navn:"Terrakotta", hex:"#C95E30"}
 ];
+const flPris = antall => antall * (antall >= 10 ? 45 : 50);
 const FL_TYPER = {hylle10:"Til hylla, 10 cm", hylle12:"Til hylla, 12 cm", vegg:"Til veggen, flate"};
 function lys(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=c=>Math.max(0,Math.min(255,Math.round(amt>0?c+(255-c)*amt:c*(1+amt))));return `rgb(${f(r)},${f(g)},${f(b)})`;}
 let puffId=0;
 function puff(tekst, farge, flat, kort, slice){
-  const t=(tekst||"").toUpperCase().replace(/[^A-Z ]/g,"").slice(0,14)||"A";
+  const t=(tekst||"").toUpperCase().replace(/[^A-ZÆØÅ ]/g,"").slice(0,14)||"A";
   const n=t.length, id="pf"+(++puffId);
   const W=kort?400:Math.max(420,n*112+90), H=kort?500:(flat?230:260);
   const fs=kort?Math.min(150,330/Math.max(n,2)*1.25):150;
@@ -580,7 +582,7 @@ function puff(tekst, farge, flat, kort, slice){
     </defs>
     <rect width="${W}" height="${H}" fill="${flat?"#F7EEE7":"#FFF8F2"}"/>
     ${flat?"":`<rect y="${hylle}" width="${W}" height="${H-hylle}" fill="#EED8C6"/><rect y="${hylle}" width="${W}" height="5" fill="#E3C6B0"/>`}
-    <text x="${W/2}" y="${y}" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="${fs}" text-anchor="middle" letter-spacing="-2"
+    <text x="${W/2}" y="${y}" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="${fs}" text-anchor="middle" letter-spacing="${Math.round(fs*.09)}"
       fill="url(#${id}g)" stroke="url(#${id}g)" stroke-width="${Math.round(fs*.16)}" stroke-linejoin="round" paint-order="stroke" filter="url(#${id}b)">${esc}</text>
   </svg>`;
 }
@@ -591,12 +593,13 @@ function puff(tekst, farge, flat, kort, slice){
   const tekstEl=document.getElementById("fl-tekst"), feil=document.getElementById("fl-feil");
   const valgt=()=>({type:document.querySelector('input[name=fl-type]:checked').value, farge:FL_FARGER[+document.querySelector('input[name=fl-farge]:checked').value]});
   function oppdater(){
-    const raw=tekstEl.value.toUpperCase(), ren=raw.replace(/[^A-Z ]/g,"");
-    feil.hidden = raw===ren; if(raw!==ren) feil.textContent="Bare A–Z kan vises. Æ, Ø, Å og tegn skriver du i forespørselen.";
+    const raw=tekstEl.value.toUpperCase(), ren=raw.replace(/[^A-ZÆØÅ ]/g,"");
+    feil.hidden = raw===ren; if(raw!==ren) feil.textContent="Bare bokstaver kan brukes. Tall og tegn skriver du i forespørselen.";
     const v=valgt(), antall=ren.replace(/ /g,"").length;
     document.getElementById("fl-svg").innerHTML=puff(ren||"A", v.farge.hex, v.type==="vegg");
     document.getElementById("fl-info").textContent=`${antall} ${antall===1?"bokstav":"bokstaver"} · ${FL_TYPER[v.type]} · ${v.farge.navn}`;
     document.getElementById("fl-fargenavn").textContent=v.farge.navn;
+    document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall)) : "";
   }
   document.getElementById("fl-form").addEventListener("input",oppdater);
   document.getElementById("fl-form").addEventListener("change",oppdater);
@@ -605,7 +608,7 @@ function puff(tekst, farge, flat, kort, slice){
   document.getElementById("fl-bestill").addEventListener("click",()=>{
     const v=valgt(), t=tekstEl.value.trim().toUpperCase(), antall=t.replace(/[^A-ZÆØÅ]/g,"").length;
     document.getElementById("type").value="Kjøp av et produkt i butikken";
-    document.getElementById("beskrivelse").value=`Fluffy bokstaver\nTekst: ${t}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[v.type]}\nFarge: ${v.farge.navn}\n\nØnsket leveringsdato: `;
+    document.getElementById("beskrivelse").value=`Fluffy bokstaver\nTekst: ${t}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[v.type]}\nFarge: ${v.farge.navn}\nPris: ${kr(flPris(antall))} + frakt\n\nØnsket leveringsdato: `;
     document.getElementById("bestill").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     setTimeout(()=>document.getElementById("navn").focus({preventScroll:true}),400);
   });
