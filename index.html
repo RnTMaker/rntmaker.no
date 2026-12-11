@@ -557,9 +557,9 @@ const FL_FARGER = [
   {navn:"Lyseblå", hex:"#A9C8E4"}, {navn:"Lavendel", hex:"#C7B5E2"}, {navn:"Fersken", hex:"#F4B48E"},
   {navn:"Hvit", hex:"#F4F1EC"}, {navn:"Terrakotta", hex:"#C95E30"}
 ];
-/* Pris per bokstav: [vanlig, fra 10 bokstaver] */
+/* Pris per bokstav: [vanlig, fra 6 bokstaver] */
 const FL_PRIS = {hylle10:[50,45], hylle12:[55,50], vegg:[50,45]};
-const flPris = (antall,type) => antall * FL_PRIS[type][antall >= 10 ? 1 : 0];
+const flPris = (antall,type) => antall * FL_PRIS[type][antall >= 6 ? 1 : 0];
 const FL_TYPER = {hylle10:"Til hylla, 10 cm", hylle12:"Til hylla, 12 cm", vegg:"Til veggen, flate"};
 function lys(hex,amt){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=c=>Math.max(0,Math.min(255,Math.round(amt>0?c+(255-c)*amt:c*(1+amt))));return `rgb(${f(r)},${f(g)},${f(b)})`;}
 let puffId=0;
@@ -602,7 +602,7 @@ function puff(tekst, farge, flat, kort, slice){
     document.getElementById("fl-info").textContent=`${antall} ${antall===1?"bokstav":"bokstaver"} · ${FL_TYPER[v.type]} · ${v.farge.navn}`;
     document.getElementById("fl-fargenavn").textContent=v.farge.navn;
     document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall,v.type)) : "";
-    const pp=FL_PRIS[v.type]; document.getElementById("fl-prisinfo").textContent=`${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 10 bokstaver. Frakt kommer i tillegg.`;
+    const pp=FL_PRIS[v.type]; document.getElementById("fl-prisinfo").textContent=`${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 6 bokstaver. Frakt kommer i tillegg.`;
   }
   document.getElementById("fl-form").addEventListener("input",oppdater);
   document.getElementById("fl-form").addEventListener("change",oppdater);
