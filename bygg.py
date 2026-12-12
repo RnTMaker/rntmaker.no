@@ -377,7 +377,7 @@ def fluffyside():
         n = len(navn)
         eksempler += f"<tr><td>{navn}</td><td>{n}</td><td>{kr(navnpris(n,'hylle10'))}</td><td>{kr(navnpris(n,'hylle12'))}</td><td>{kr(navnpris(n,'vegg'))}</td><td>ca. {n*4} timer</td></tr>"
     faq_liste = [
-        ("Hva koster Fluffy bokstaver?", "Til hylla, 10 cm: 50 kr per bokstav. Til hylla, 12 cm: 55 kr per bokstav. Til veggen: 50 kr per bokstav. Fra 6 bokstaver går prisen ned 5 kr per bokstav. Frakt kommer i tillegg."),
+        ("Hva koster Fluffy bokstaver?", "Til hylla, 10 cm: 50 kr per bokstav. Til hylla, 12 cm: 55 kr per bokstav. Til veggen: 50 kr per bokstav. Fra 6 bokstaver går prisen ned 5 kr per bokstav. Frakt kommer i tillegg. Frakt med Posten kommer i tillegg: 76 kr for Norgespakke liten eller 140 kr for Norgespakke stor, etter hvor mange bokstaver det er. Kalkulatoren viser frakten."),
         ("Hvor lang tid tar det?", "Hver bokstav printes for seg og tar ca. 4 timer. Et navn på fire bokstaver tar dermed ca. 16 timer å lage før det sendes."),
         ("Hvilke bokstaver kan jeg velge?", "Alle bokstaver fra A til Å, også Æ, Ø og Å. Mellomrom er gratis. Tall og tegn kan du spørre om i bestillingen."),
         ("Hva er bokstavene laget av?", "PLA fra Bambu Lab. Du kan velge mellom matte, blanke, silkeglinsende, gjennomskinnelige og selvlysende farger, og gi hver bokstav sin egen farge. Fargene som ikke er på lager bestilles inn, og da blir leveringstiden lengre."),
@@ -403,6 +403,7 @@ def fluffyside():
         <span class="fl-merke">Din forhåndsvisning</span>
         <div class="fl-scene"><div id="fl-hylle" class="fl-hylle"></div></div>
         <div class="fl-meta"><span id="fl-info"></span><b id="fl-pris"></b></div>
+        <p class="fl-frakt" id="fl-frakt"></p>
         <p class="fl-note" id="fl-prisinfo"></p>
         <p class="fl-note" id="fl-tid"></p>
         <p class="fl-note" id="fl-bestillesinfo" hidden>Noen av fargene bestilles inn fra Bambu Lab, så leveringstiden blir lengre. Du får dato i ordrebekreftelsen.</p>
@@ -459,7 +460,7 @@ def fluffyside():
       </tbody>
     </table>
     </div>
-    <p class="fl-note" style="margin-top:10px">Frakt kommer i tillegg. Mellomrom er gratis.</p>
+    <p class="fl-note" style="margin-top:10px">Frakt med Posten: 76 kr (Norgespakke liten) eller 140 kr (Norgespakke stor), etter hvor mange bokstaver det er. Mellomrom er gratis.</p>
 
     <h2 style="font-size:1.8rem;margin:40px 0 20px">Hva koster et navn?</h2>
     <div style="overflow-x:auto">

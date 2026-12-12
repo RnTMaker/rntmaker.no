@@ -4,6 +4,12 @@ const kr = n => new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK",m
 /* Pris per bokstav: [vanlig, fra 6 bokstaver] */
 const FL_PRIS = {hylle10:[50,45], hylle12:[55,50], vegg:[50,45]};
 const flPris = (antall,type) => antall * FL_PRIS[type][antall >= 6 ? 1 : 0];
+/* Frakt med Posten (posten.no, fra 1.1.2026). Hvor mange bokstaver som får plass i
+   Norgespakke liten (35 × 25 × 12 cm) er anslått ut fra målene på bokstavene med polstring. */
+const FL_FRAKT = {liten: 76, stor: 140};
+const FL_PAKKE_MAKS = {hylle10: 6, hylle12: 3, vegg: 6};
+const flFrakt = (antall, type) => antall <= FL_PAKKE_MAKS[type]
+  ? {kr: FL_FRAKT.liten, navn: "Norgespakke liten"} : {kr: FL_FRAKT.stor, navn: "Norgespakke stor"};
 const FL_TYPER = {hylle10:"Til hylla, 10 cm", hylle12:"Til hylla, 12 cm", vegg:"Til veggen, 12 cm, flate"};
 const FL_FIL = {"Æ":"AE","Ø":"OE","Å":"AA"};
 const FL_SERIE = {"PLA Matte":"Matte","PLA Basic":"Blanke","PLA Pure":"Pure","PLA Silk+":"Silke","PLA Translucent":"Gjennomskinnelige","PLA Marble":"Marmor","PLA Wood":"Tre","PLA Glow":"Selvlysende"};
@@ -149,10 +155,12 @@ function flOppdater(){
     : "Fargen brukes på hele navnet.";
   document.getElementById("fl-fargenavn").innerHTML = aktiv ? `<b>${aktiv.navn}</b> · ${aktiv.serie}${aktiv.lager ? "" : " · bestilles inn (lengre leveringstid)"}` : "";
   document.getElementById("fl-info").textContent = `${antall} ${antall === 1 ? "bokstav" : "bokstaver"} · ${FL_TYPER[type]}`;
-  document.getElementById("fl-pris").textContent = antall ? kr(flPris(antall, type)) : "";
+  const frakt = flFrakt(antall, type), sum = flPris(antall, type);
+  document.getElementById("fl-pris").textContent = antall ? kr(sum) : "";
+  document.getElementById("fl-frakt").textContent = antall ? `Frakt med Posten: ${kr(frakt.kr)} (${frakt.navn}) · Totalt ${kr(sum + frakt.kr)}` : "";
   const timer = antall * 4, dogn = Math.ceil(timer / 24);
   document.getElementById("fl-tid").textContent = antall ? `Hver bokstav printes for seg og tar ca. 4 timer, så dette navnet tar ca. ${timer} timer å lage${timer > 24 ? ` (ca. ${dogn} døgn)` : ""} før det sendes.` : "";
-  const pp = FL_PRIS[type]; document.getElementById("fl-prisinfo").textContent = `${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 6 bokstaver. Frakt kommer i tillegg.`;
+  const pp = FL_PRIS[type]; document.getElementById("fl-prisinfo").textContent = `${pp[0]} kr per bokstav, ${pp[1]} kr per bokstav fra 6 bokstaver. Endelig pris og frakt står i ordrebekreftelsen.`;
   const bestilles = bokst.some((b, i) => !flFargeFor(i).lager);
   document.getElementById("fl-bestillesinfo").hidden = !bestilles;
   /* bestillingslenke */
@@ -160,7 +168,7 @@ function flOppdater(){
     ? [`Farge: ${aktiv ? aktiv.navn + " (" + aktiv.serie + ")" : ""}`]
     : ["Farger:", ...bokst.map((b, i) => { const f = flFargeFor(i); return `  ${i + 1}. ${b} – ${f.navn} (${f.serie})${f.lager ? "" : " – bestilles inn"}`; })];
   const onske = document.getElementById("fl-onske").value.trim();
-  const tekst = `Fluffy bokstaver\nTekst: ${fl.tekst.trim()}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[type]}\n${linjer.join("\n")}${onske ? "\nØnsker en farge som ikke står i listen: " + onske : ""}\nPris: ${kr(flPris(antall, type))} + frakt\n\nØnsket leveringsdato: `;
+  const tekst = `Fluffy bokstaver\nTekst: ${fl.tekst.trim()}\nAntall bokstaver: ${antall}\nVariant: ${FL_TYPER[type]}\n${linjer.join("\n")}${onske ? "\nØnsker en farge som ikke står i listen: " + onske : ""}\nPris: ${kr(sum)}\nFrakt: ${kr(frakt.kr)} (${frakt.navn})\nTotalt: ${kr(sum + frakt.kr)}\n\nØnsket leveringsdato: `;
   document.getElementById("fl-bestill").href = "/?bestilling=" + encodeURIComponent(tekst) + "#bestill";
   flTegn();
 }

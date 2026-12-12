@@ -322,3 +322,4 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .fl-stil-b .btn{background:#F0458A;border-color:#F0458A;color:#fff}
 .fl-stil-b .btn:hover{background:#D12E72;border-color:#D12E72}
 .fl-stil-b .valg input:checked+span{border-color:#F0458A;box-shadow:0 0 0 3px rgba(240,69,138,.2)}
+.fl-frakt{font-weight:600;margin:4px 0 0}
