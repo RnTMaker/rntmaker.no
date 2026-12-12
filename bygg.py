@@ -393,7 +393,7 @@ def fluffyside():
   <p class="lead">Myke, ballongformede bokstaver med navnet du vil ha. Stående til hylla, eller flate til veggen. Fra 50 kr per bokstav, og 45 kr per bokstav fra 6 bokstaver. Designet og printet i Oslo.</p>
 </div></div>
 
-<section id="fluffy" class="fluffy fl-stil-a" style="padding-top:32px">
+<section id="fluffy" class="fluffy fl-stil-b" style="padding-top:32px">
   <div class="fl-blobb fl-blobb1" aria-hidden="true"></div><div class="fl-blobb fl-blobb2" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="fl-tittel">Lag navnet ditt</h2>
@@ -433,6 +433,11 @@ def fluffyside():
           <div id="fl-palett" class="fl-palett"></div>
           <p class="fl-note" id="fl-fargenavn"></p>
           <p class="fl-note">Fargenavnene er Bambu Labs egne. Fargene på skjermen er omtrentlige.</p>
+          <div class="field" style="margin-top:10px">
+            <label for="fl-onske">Finner du ikke fargen du vil ha?</label>
+            <input id="fl-onske" maxlength="80" autocomplete="off" placeholder="For eksempel «mørk grønn» eller et Bambu-fargenavn">
+            <p class="fl-note">Skriv den her, så sjekker jeg om jeg kan skaffe den. Den kommer med i bestillingen.</p>
+          </div>
         </fieldset>
         <div><a class="btn" id="fl-bestill" href="/#bestill">Bestill navnet</a></div>
         <p class="fl-note">Du får ordrebekreftelse med totalpris, frakt og leveringstid på e-post før noe er bindende. Navnebokstaver lages etter dine ønsker, og angreretten gjelder derfor ikke.</p>

@@ -289,7 +289,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .fl-bland{font:inherit;font-weight:600;font-size:.95rem;padding:9px 15px;border-radius:999px;border:1.5px dashed var(--fl-aksent,var(--cobalt));background:transparent;color:var(--ink);cursor:pointer}
 .fl-hint{font-weight:600;margin:4px 0 0;min-height:1.4em}
 .fl-palett{display:grid;gap:10px}
-.fl-gruppe{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center}
+.fl-gruppe{display:grid;grid-template-columns:136px 1fr;gap:10px;align-items:center}
 @media (max-width:520px){.fl-gruppe{grid-template-columns:1fr;gap:4px}}
 .fl-gnavn{font-size:.85rem;font-weight:700;color:var(--ink-soft)}
 .fl-prikker{display:flex;flex-wrap:wrap;gap:7px}
