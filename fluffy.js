@@ -14,7 +14,8 @@ const FL_MIKS = [11201, 11601, 11400, 10204, 11700, 11502, 11300, 17200, 17600, 
    Kolonner: Serie, Farge, Kode, Hex, På lager, Kan bestilles. Tom URL = bruk bare JSON. */
 const FL_LAGER_URL = "";
 const flFarge = kode => FL_FARGER.find(f => f.kode === kode);
-const flSynlig = f => f.lager || f.bestilles;
+/* Tomas 12.12: alle farger vises. Ikke på lager = kan bestilles inn (lengre leveringstid). */
+const flSynlig = f => true;
 let flLager = FL_FARGER.filter(f => f.lager);
 async function flHentLager(){
   if(!FL_LAGER_URL) return false;
@@ -27,7 +28,7 @@ async function flHentLager(){
     const ja = v => /^(true|sann|ja|x|1)$/i.test((v || "").trim());
     for(const rad of rader){
       const f = flFarge(+rad[iK]); if(!f) continue;
-      f.lager = ja(rad[iL]); f.bestilles = iB >= 0 ? ja(rad[iB]) : !f.lager;
+      f.lager = ja(rad[iL]); f.bestilles = !f.lager;
     }
     flLager = FL_FARGER.filter(f => f.lager);
     return true;
@@ -130,7 +131,7 @@ function flPalett(){
   const prikk = f => `<button type="button" class="fl-prikk${f.serie === "PLA Translucent" ? " gjennom" : ""}${f.serie === "PLA Silk+" ? " silke" : ""}" data-kode="${f.kode}" style="--c:${f.hex}" title="${f.navn} · ${f.serie}" aria-label="${f.navn}, ${f.serie}${f.lager ? "" : ", bestilles inn"}"></button>`;
   const rekke = ["PLA Matte","PLA Pure","PLA Basic","PLA Silk+","PLA Translucent","PLA Marble","PLA Wood","PLA Glow"];
   let html = rekke.filter(s => grupper[s]).map(s => `<div class="fl-gruppe"><span class="fl-gnavn">${FL_SERIE[s]}</span><div class="fl-prikker">${grupper[s].map(prikk).join("")}</div></div>`).join("");
-  if(grupper.bestilles) html += `<details class="fl-mer"><summary>Flere farger som kan bestilles inn (${grupper.bestilles.length})</summary><p class="fl-note">Disse er ikke på lager nå. De bestilles fra Bambu Lab, så leveringstiden blir lengre. Du får dato i ordrebekreftelsen.</p><div class="fl-prikker">${grupper.bestilles.map(prikk).join("")}</div></details>`;
+  if(grupper.bestilles) html += `<details class="fl-mer" open><summary>Ikke på lager – kan bestilles inn (${grupper.bestilles.length})</summary><p class="fl-note">Disse fargene er ikke på lager nå. De bestilles fra Bambu Lab, så leveringstiden blir lengre. Du får dato i ordrebekreftelsen.</p><div class="fl-prikker">${grupper.bestilles.map(prikk).join("")}</div></details>`;
   document.getElementById("fl-palett").innerHTML = html;
 }
 
