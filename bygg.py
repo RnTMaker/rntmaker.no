@@ -11,7 +11,7 @@ from datetime import date
 
 DOMENE = "https://rntmaker.no"
 # Sett til True når Tomas har godkjent Fluffy-siden (venter på sjekk i Blender)
-FLUFFY_LIVE = False
+FLUFFY_LIVE = True
 FLUFFY_URL = "/fluffy-bokstaver/" if FLUFFY_LIVE else "/#kategori-fluffy"
 I_DAG = date.today().isoformat()
 

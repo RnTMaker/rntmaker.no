@@ -219,7 +219,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Meny</button>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a href="#kategorier">Butikk</a>
-      <a href="#kategori-fluffy">Fluffy bokstaver</a>
+      <a href="/fluffy-bokstaver/">Fluffy bokstaver</a>
       <a href="/sport/">Sport</a>
       <a href="#prosess">Slik jobber jeg</a>
       <a href="#om">Om</a>
@@ -240,7 +240,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         </picture>
       </div>
       <nav class="kat" id="kategorier" aria-label="Velg kategori">
-        <a href="#kategori-fluffy"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
+        <a href="/fluffy-bokstaver/"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
         <a href="#kategori-planter"><img src="bilder/hourglass-pot.jpg" alt="" loading="lazy"><b>Planter</b><small>Potter og støtter</small></a>
         <a href="#kategori-interior"><img src="bilder/lattice-tripod-lamp.jpg" alt="" loading="lazy"><b>Interiør</b><small>Lampeskjerm</small></a>
         <a href="/sport/"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sport</b><small>Sykkel og triatlon</small></a>
@@ -454,7 +454,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <div>
       <strong>Info</strong>
       <ul>
-        <li><a href="#kategori-fluffy">Fluffy bokstaver</a></li>
+        <li><a href="/fluffy-bokstaver/">Fluffy bokstaver</a></li>
         <li><a href="/sport/">Sport</a></li>
         <li><a href="#vilkar">Kjøpsvilkår</a></li>
         <li><a href="#bestill">Spesialbestilling</a></li>
@@ -528,7 +528,7 @@ function tegn(filter){
 
 /* Butikken vises bare når en kategori er valgt (fane), ikke på forsiden */
 function visKategori(k, hopp){
-  const egen={sykkel:"/sport/"}[k]; /* fluffy:"/fluffy-bokstaver/" når siden er godkjent */
+  const egen={sykkel:"/sport/", fluffy:"/fluffy-bokstaver/"}[k];
   if(egen){ location.href=egen; return; }
   const butikk=document.getElementById("butikk"), fluffy=document.getElementById("fluffy"), grid=document.getElementById("produkter");
   if(!document.querySelector(`.filters button[data-filter="${k}"]`)) return;
