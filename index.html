@@ -44,10 +44,6 @@ a{color:inherit}
 .skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:99}
 
 /* ---------- topp ---------- */
-.jul{background:var(--spool);color:var(--ink);font-weight:600;font-size:.97rem}
-.jul .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.jul a{font-weight:700;text-underline-offset:3px}
-.jul[hidden]{display:none}
 .top{position:sticky;top:0;z-index:20;background:rgba(251,240,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{font-family:"Fredoka",system-ui,sans-serif;font-weight:700;font-size:1.45rem;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:baseline;gap:.28em;line-height:1}
@@ -217,12 +213,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <body>
 <a class="skip" href="#innhold">Hopp til innhold</a>
 
-<div class="jul" id="julebanner" hidden>
-  <div class="wrap">
-    <span>Julepynt designet og printet i Norge. Bestill innen <span id="julefrist">14. desember</span> for levering før jul.</span>
-    <a href="#kategori-jul" id="julelenke">Se julepynten</a>
-  </div>
-</div>
 <header class="top">
   <div class="wrap">
     <a href="#" class="logo" aria-label="RnT Maker, til toppen"><span><span class="r">R</span><span class="n">n</span><span class="t">T</span></span><span class="m">Maker</span></a>
@@ -251,7 +241,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       </div>
       <nav class="kat" id="kategorier" aria-label="Velg kategori">
         <a href="#kategori-fluffy"><span id="kat-fluffy" aria-hidden="true"></span><span class="ny">Nyhet</span><b>Fluffy bokstaver</b><small>Navn til hylla eller veggen</small></a>
-        <a href="#kategori-jul"><img src="bilder/julenisse.jpg" alt="" loading="lazy"><b>Jul</b><small>Julepynt</small></a>
         <a href="#kategori-planter"><img src="bilder/hourglass-pot.jpg" alt="" loading="lazy"><b>Planter</b><small>Potter og støtter</small></a>
         <a href="#kategori-interior"><img src="bilder/lattice-tripod-lamp.jpg" alt="" loading="lazy"><b>Interiør</b><small>Lampeskjerm</small></a>
         <a href="/sport/"><img src="bilder/bottle-secureloop.jpg" alt="" loading="lazy"><b>Sport</b><small>Sykkel og triatlon</small></a>
@@ -271,11 +260,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <div class="sec-head">
         <div>
           <h2>Butikk</h2>
-          <p class="sec-intro">Alt er designet og printet av meg i Norge. Bestill ferdig printet, eller last ned filen og print selv. Priser i norske kroner, frakt kommer i tillegg.</p>
+          <p class="sec-intro">Alt er designet og printet av meg i Norge. Bestill ferdig printet, eller last ned filen og print selv. Priser i norske kroner. Frakt med Posten kommer i tillegg: 76 kr for liten pakke, 140 kr for stor.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrer produkter">
           <button type="button" data-filter="fluffy" aria-pressed="false">Fluffy bokstaver</button>
-          <button type="button" data-filter="jul" aria-pressed="false">Jul</button>
           <button type="button" data-filter="planter" aria-pressed="false">Planter</button>
           <button type="button" data-filter="interior" aria-pressed="false">Interiør</button>
           <button type="button" data-filter="sykkel" aria-pressed="false">Sport</button>
@@ -421,7 +409,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       </details>
       <details>
         <summary>Priser og betaling</summary>
-        <p>Alle priser er i norske kroner. Frakt kommer i tillegg og står i ordrebekreftelsen før du betaler. Betaling skjer med Vipps etter at du har godtatt ordrebekreftelsen.</p>
+        <p>Alle priser er i norske kroner. Frakt kommer i tillegg etter Postens priser: Norgespakke liten 76 kr (inntil 35 × 25 × 12 cm og 5 kg) eller Norgespakke stor 140 kr (inntil 10 kg). Hvilken pakke bestillingen trenger, og totalprisen med frakt, står i ordrebekreftelsen før du betaler. Betaling skjer med Vipps etter at du har godtatt ordrebekreftelsen.</p>
       </details>
       <details>
         <summary>Levering</summary>
@@ -485,11 +473,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    kjop: lenke til betaling (Payhip/Stripe). Tom = "Bestill på e-post".
    ========================================================= */
 const PRODUKTER = [
-  // kat: "jul" | "planter" | "interior" | "sykkel" (vises som Sport, egen side /sport/). pris: null = "Spør om pris"
-  {navn:"Julenisse og juletre", kat:"jul", tekst:"Nisse og riflet juletre til hylla eller vinduskarmen. Printes i fargene du ønsker.", pris:null, bilde:"bilder/julenisse.jpg"},
-  {navn:"Reinsdyr", kat:"jul", tekst:"Reinsdyr til julepynten, passer sammen med nissen og juletreet.", pris:null, bilde:"bilder/reinsdyr.jpg"},
-  {navn:"Julekrybbe", kat:"jul", tekst:"Stilren julekrybbe i ett stykke, printet i terrakotta marmor-filament.", pris:null, bilde:"bilder/julekrybbe.jpg"},
-  {navn:"Julestjerne", kat:"jul", tekst:"Stjerne til toppen av juletreet eller som pynt på grenene.", pris:null, bilde:"bilder/julestjerne.jpg"},
+  // kat: "planter" | "interior" | "sykkel" (vises som Sport, egen side /sport/). pris: null = "Spør om pris"
   {navn:"Hourglass Pot", kat:"planter", tekst:"Skulpturell gulvpotte i timeglassform, ca. 50 cm høy og 25 cm bred. Laget for store planter som monstera og paradisfugl.", pris:1290, bilde:"bilder/hourglass-pot.jpg", fil:"https://makerworld.com/en/models/3296926-hourglass-pot"},
   {navn:"Bonsai Oval Pot", kat:"planter", tekst:"Oval bonsaipotte med dryppskål, 208 × 108 mm.", pris:349, bilde:"bilder/bonsai-oval-pot.jpg", fil:"https://makerworld.com/en/models/3296396-bonsai-oval-pot"},
   {navn:"Ribbet plantepotte", kat:"planter", tekst:"Potte med myke, ribbede former. Finnes i flere farger og størrelser.", pris:null, bilde:"bilder/ribbet-potte.jpg"},
@@ -626,7 +610,7 @@ function puff(tekst, farge, flat, kort, slice){
     setTimeout(()=>document.getElementById("navn").focus({preventScroll:true}),400);
   });
 }
-/* Snarveier: #kategori-jul osv. velger filter og hopper til butikken */
+/* Snarveier: #kategori-planter osv. velger filter og hopper til butikken */
 function fraHash(){
   let h=location.hash; if(h==="#fluffy") h="#kategori-fluffy";
   const m=h.match(/^#kategori-(\w+)/); if(!m) return;
@@ -638,10 +622,6 @@ fraHash();
 document.querySelectorAll('a[href^="#kategori-"]').forEach(a=>a.addEventListener("click",e=>{
   if(location.hash===a.getAttribute("href")){ e.preventDefault(); visKategori(a.getAttribute("href").slice(10),true); }
 }));
-/* Julebanner: vises fra 1. november til 24. desember */
-{ const n = new Date(), m = n.getMonth(), d = n.getDate();
-  if (m === 10 || (m === 11 && d <= 24)) document.getElementById("julebanner").hidden = false;
-}
 document.getElementById("produkter").addEventListener("click", e => {
   const a = e.target.closest("a[data-produkt]");
   if(!a || a.getAttribute("href")!=="#bestill") return;
